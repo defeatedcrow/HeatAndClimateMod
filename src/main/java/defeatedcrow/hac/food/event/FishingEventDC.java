@@ -46,20 +46,22 @@ public class FishingEventDC {
 						fish = replace.get(0).copy();
 					}
 					DCLogger.debugInfoLog("Event result: " + fish.getDisplayName().getString());
-					if (!level.isClientSide) {
-						ItemEntity drop = new ItemEntity(level, event.getHookEntity().getX(), event.getHookEntity().getY(), event.getHookEntity().getZ(), fish);
-						double d0 = event.getEntity().getX() - event.getHookEntity().getX();
-						double d1 = event.getEntity().getY() - event.getHookEntity().getY();
-						double d2 = event.getEntity().getZ() - event.getHookEntity().getZ();
-						double d3 = 0.1D;
-						drop.setDeltaMovement(d0 * 0.1D, d1 * 0.1D + Math.sqrt(Math.sqrt(d0 * d0 + d1 * d1 + d2 * d2)) * 0.08D, d2 * 0.1D);
-						level.addFreshEntity(drop);
-						level.addFreshEntity(new ExperienceOrb(level, event.getEntity().getX(), event.getEntity().getY() + 0.5D, event.getEntity().getZ() + 0.5D, level.random.nextInt(6) + 1));
-						if (fish.is(ItemTags.FISHES)) {
-							event.getEntity().awardStat(Stats.FISH_CAUGHT, 1);
+					if (!fish.is(TagDC.ItemTag.FISH_VANILLA)) {
+						if (!level.isClientSide) {
+							ItemEntity drop = new ItemEntity(level, event.getHookEntity().getX(), event.getHookEntity().getY(), event.getHookEntity().getZ(), fish);
+							double d0 = event.getEntity().getX() - event.getHookEntity().getX();
+							double d1 = event.getEntity().getY() - event.getHookEntity().getY();
+							double d2 = event.getEntity().getZ() - event.getHookEntity().getZ();
+							double d3 = 0.1D;
+							drop.setDeltaMovement(d0 * 0.1D, d1 * 0.1D + Math.sqrt(Math.sqrt(d0 * d0 + d1 * d1 + d2 * d2)) * 0.08D, d2 * 0.1D);
+							level.addFreshEntity(drop);
+							level.addFreshEntity(new ExperienceOrb(level, event.getEntity().getX(), event.getEntity().getY() + 0.5D, event.getEntity().getZ() + 0.5D, level.random.nextInt(6) + 1));
+							if (fish.is(ItemTags.FISHES)) {
+								event.getEntity().awardStat(Stats.FISH_CAUGHT, 1);
+							}
 						}
+						event.setCanceled(true);
 					}
-					event.setCanceled(true);
 				}
 			} else if (item.is(Items.FISHING_ROD)) {
 				List<ItemStack> replace = Lists.newArrayList();

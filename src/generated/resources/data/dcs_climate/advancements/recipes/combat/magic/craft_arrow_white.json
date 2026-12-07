@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_extract_white": {
+    "has_drop_white": {
       "conditions": {
         "items": [
           {
-            "tag": "dcs_climate:color_extracts/white"
+            "tag": "dcs_climate:color_drops/white"
           }
         ]
       },
@@ -20,7 +20,7 @@
   },
   "requirements": [
     [
-      "has_extract_white",
+      "has_drop_white",
       "has_the_recipe"
     ]
   ],

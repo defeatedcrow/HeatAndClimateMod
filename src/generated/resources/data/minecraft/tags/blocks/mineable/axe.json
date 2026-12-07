@@ -292,6 +292,7 @@
     "dcs_climate:machine/kitchen_bench_black_b",
     "dcs_climate:machine/kitchen_bench_lab_a",
     "dcs_climate:machine/kitchen_bench_lab_b",
-    "dcs_climate:magic/magic_scaffolding"
+    "dcs_climate:magic/magic_scaffolding",
+    "dcs_climate:magic/phoenix_cauldron"
   ]
 }

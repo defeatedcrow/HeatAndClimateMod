@@ -60,7 +60,7 @@ public class CrowTurretEntity extends LivingEntity {
 	protected void defineSynchedData() {
 		super.defineSynchedData();
 		this.entityData.define(DATA_BODY_POSE, DEFAULT_BODY_POSE);
-		this.entityData.define(EXPLOSION_POWER, 4.0F);
+		this.entityData.define(EXPLOSION_POWER, 6.0F);
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
@@ -101,7 +101,6 @@ public class CrowTurretEntity extends LivingEntity {
 		case HAND -> this.onEquipItem(slot, this.handItems.set(slot.getIndex(), stack), stack);
 		case ARMOR -> this.onEquipItem(slot, this.armorItems.set(slot.getIndex(), stack), stack);
 		}
-		;
 
 	}
 

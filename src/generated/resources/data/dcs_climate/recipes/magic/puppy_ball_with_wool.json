@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "dcs_climate:color_extracts/black"
+    },
+    {
+      "tag": "dcs_climate:color_extracts/blue"
+    },
+    {
+      "tag": "forge:clothes"
+    },
+    {
+      "tag": "minecraft:wool"
+    }
+  ],
+  "result": {
+    "item": "dcs_climate:magic/puppy_ball"
+  }
+}

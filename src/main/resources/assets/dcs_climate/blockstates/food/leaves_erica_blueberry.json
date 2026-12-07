@@ -4,10 +4,10 @@
       "model": "dcs_climate:block/food/leaves_erica_blueberry_0"
     },
     "stage6=1": {
-      "model": "dcs_climate:block/food/leaves_erica_blueberry_0"
+      "model": "dcs_climate:block/food/leaves_erica_blueberry_1"
     },
     "stage6=2": {
-      "model": "dcs_climate:block/food/leaves_erica_blueberry_0"
+      "model": "dcs_climate:block/food/leaves_erica_blueberry_2"
     },
     "stage6=3": {
       "model": "dcs_climate:block/food/leaves_erica_blueberry_d"

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_extract_red": {
+    "has_drop_red": {
       "conditions": {
         "items": [
           {
-            "tag": "dcs_climate:color_extracts/red"
+            "tag": "dcs_climate:color_drops/red"
           }
         ]
       },
@@ -20,7 +20,7 @@
   },
   "requirements": [
     [
-      "has_extract_red",
+      "has_drop_red",
       "has_the_recipe"
     ]
   ],

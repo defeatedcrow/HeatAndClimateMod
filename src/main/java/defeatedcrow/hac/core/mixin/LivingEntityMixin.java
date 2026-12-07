@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import defeatedcrow.hac.api.climate.ClimateSupplier;
 import defeatedcrow.hac.api.climate.DCAirflow;
+import defeatedcrow.hac.api.climate.DCHumidity;
 import defeatedcrow.hac.api.climate.IClimate;
 import defeatedcrow.hac.core.config.ConfigCommonBuilder;
 import net.minecraft.core.BlockPos;
@@ -56,12 +57,14 @@ public abstract class LivingEntityMixin implements IForgeLivingEntity {
 		if (liv.isAlive() && ConfigCommonBuilder.INSTANCE.enTightEffect.get() && liv.getType().getCategory() != MobCategory.MONSTER && !(liv instanceof Bat) && !(liv instanceof WaterAnimal)) {
 			BlockPos pos = BlockPos.containing(liv.getX(), liv.getEyeY(), liv.getZ());
 			IClimate clm = new ClimateSupplier(liv.level(), pos).get();
-			if (clm.getAirflow() == DCAirflow.TIGHT) {
-				return true;
+			if (clm.getAirflow() == DCAirflow.TIGHT && clm.getHumidity() != DCHumidity.UNDERWATER) {
+				return liv.getMobType() == MobType.UNDEAD;
 			}
+
+			if (type == ForgeMod.WATER_TYPE.get() || liv.isUnderWater())
+				return liv.canBreatheUnderwater();
 		}
-		if (type == ForgeMod.WATER_TYPE.get())
-			return liv.getMobType() != MobType.UNDEAD;
+
 		return type.canDrownIn(self());
 	}
 

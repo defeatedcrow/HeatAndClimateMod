@@ -15,6 +15,7 @@ import defeatedcrow.hac.core.material.block.building.SimpleChestDC;
 import defeatedcrow.hac.core.material.effects.MobEffectBird;
 import defeatedcrow.hac.core.material.effects.MobEffectDC;
 import defeatedcrow.hac.core.material.effects.MobEffectFlag;
+import defeatedcrow.hac.core.material.effects.MobEffectHeatResistance;
 import defeatedcrow.hac.core.material.enchantment.FishingEnchantment;
 import defeatedcrow.hac.core.material.entity.CanoeEntity;
 import defeatedcrow.hac.core.material.entity.ChairEntity;
@@ -640,11 +641,11 @@ public class CoreInit {
 	    = ENTITIES.register("canoe_entity", () -> EntityType.Builder.<CanoeEntity> of(CanoeEntity::new, MobCategory.MISC).sized(1.375F, 0.5625F).clientTrackingRange(10).build("canoe_entity"));
 
 	// attribute
-	public static final RegistryObject<Attribute> ATTRIBUTE_HEAT_RESISTANCE = ATTRIBUTE.register("heat_resistance", () -> new RangedAttribute("attribute.name.dcs_climate.heat_resistance", 0.0D, -20.0D, 20.0D).setSyncable(true));
-	public static final RegistryObject<Attribute> ATTRIBUTE_COLD_RESISTANCE = ATTRIBUTE.register("cold_resistance", () -> new RangedAttribute("attribute.name.dcs_climate.cold_resistance", 0.0D, -20.0D, 20.0D).setSyncable(true));
+	public static final RegistryObject<Attribute> ATTRIBUTE_HEAT_RESISTANCE = ATTRIBUTE.register("heat_resistance", () -> new RangedAttribute("attribute.name.heat_resistance", 0.0D, -16.0D, 16.0D).setSyncable(true));
+	public static final RegistryObject<Attribute> ATTRIBUTE_COLD_RESISTANCE = ATTRIBUTE.register("cold_resistance", () -> new RangedAttribute("attribute.name.cold_resistance", 0.0D, -16.0D, 16.0D).setSyncable(true));
 
 	// effect
-	public static final RegistryObject<MobEffect> COLD_RESISTANCE = regPotionEffect("effect_cold_resistance", () -> new MobEffectDC("effect_cold_resistance", MobEffectCategory.BENEFICIAL, 0x0050FF).setIconIndex(1, 1));
+	public static final RegistryObject<MobEffect> COLD_RESISTANCE = regPotionEffect("effect_cold_resistance", () -> new MobEffectHeatResistance(true, "effect_cold_resistance", MobEffectCategory.BENEFICIAL, 0x0050FF).setIconIndex(1, 1));
 	public static final RegistryObject<Potion> COLD_RES_POTION = regPotion("cold_resistance", () -> new Potion("cold_resistance", new MobEffectInstance(COLD_RESISTANCE.get(), 3600)));
 	public static final RegistryObject<Potion> COLD_RES_LONG = regPotion("long_cold_resistance", () -> new Potion("long_cold_resistance", new MobEffectInstance(COLD_RESISTANCE.get(), 9600)));
 

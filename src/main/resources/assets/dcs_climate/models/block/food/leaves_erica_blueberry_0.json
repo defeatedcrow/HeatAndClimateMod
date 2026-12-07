@@ -1,6 +1,6 @@
 {
   "textures": {
-    "all": "dcs_climate:block/tree/erica_blueberry_leaves"
+    "all": "dcs_climate:block/tree/erica_blueberry_leaves_spr"
   },
   "parent": "dcs_climate:block/dcs_leaves"
 }

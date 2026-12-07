@@ -1,0 +1,133 @@
+{
+    "parent": "block/block",
+    "ambientocclusion": true,
+    "render_type": "cutout",
+    "textures": {
+        "bottom": "dcs_climate:block/machine/hopper_gold_inside",
+		"top": "dcs_climate:block/machine/hopper_gold_top",
+		"side": "dcs_climate:block/magic/phoenix_cauldron_base",
+		"feather": "dcs_climate:block/magic/red_feather",
+		"particle": "dcs_climate:block/magic/red_feather"
+    },
+    "elements": [
+		{
+			"from": [5, 0, 5],
+			"to": [11, 1, 11],
+			"faces": {
+				"north": {"uv": [5, 15, 11, 16], "texture": "#side"},
+				"east": {"uv": [5, 15, 11, 16], "texture": "#side"},
+				"south": {"uv": [5, 15, 11, 16], "texture": "#side"},
+				"west": {"uv": [5, 15, 11, 16], "texture": "#side"},
+				"down": {"uv": [5, 5, 11, 11], "texture": "#bottom"}
+			}
+		},
+		{
+			"from": [3, 1, 3],
+			"to": [13, 2, 13],
+			"faces": {
+				"north": {"uv": [3, 14, 13, 15], "texture": "#side"},
+				"east": {"uv": [3, 14, 13, 15], "texture": "#side"},
+				"south": {"uv": [3, 14, 13, 15], "texture": "#side"},
+				"west": {"uv": [3, 14, 13, 15], "texture": "#side"},
+				"up": {"uv": [3, 3, 13, 13], "texture": "#bottom"},
+				"down": {"uv": [3, 3, 13, 13], "texture": "#bottom"}
+			}
+		},
+		{
+			"from": [1, 2, 1],
+			"to": [15, 3, 3],
+			"faces": {
+				"north": {"uv": [1, 13, 15, 14], "texture": "#side"},
+				"east": {"uv": [13, 13, 15, 14], "texture": "#side"},
+				"south": {"uv": [1, 1, 15, 2], "texture": "#bottom"},
+				"west": {"uv": [1, 13, 3, 14], "texture": "#side"},
+				"up": {"uv": [1, 1, 15, 3], "texture": "#top"},
+				"down": {"uv": [1, 13, 15, 15], "texture": "#bottom"}
+			}
+		},
+		{
+			"from": [1, 2, 13],
+			"to": [15, 3, 15],
+			"faces": {
+				"north": {"uv": [1, 1, 15, 2], "texture": "#bottom"},
+				"east": {"uv": [1, 13, 3, 14], "texture": "#side"},
+				"south": {"uv": [1, 13, 15, 14], "texture": "#side"},
+				"west": {"uv": [13, 13, 15, 14], "texture": "#side"},
+				"up": {"uv": [1, 13, 15, 15], "texture": "#top"},
+				"down": {"uv": [1, 1, 15, 3], "texture": "#bottom"}
+			}
+		},
+		{
+			"from": [1, 2, 3],
+			"to": [3, 3, 13],
+			"faces": {
+				"east": {"uv": [3, 1, 13, 2], "texture": "#bottom"},
+				"west": {"uv": [3, 13, 13, 14], "texture": "#side"},
+				"up": {"uv": [1, 3, 3, 13], "texture": "#top"},
+				"down": {"uv": [1, 2, 3, 12], "texture": "#bottom"}
+			}
+		},
+		{
+			"from": [13, 2, 3],
+			"to": [15, 3, 13],
+			"faces": {
+				"east": {"uv": [3, 13, 13, 14], "texture": "#side"},
+				"west": {"uv": [3, 1, 13, 2], "texture": "#bottom"},
+				"up": {"uv": [13, 2, 15, 12], "texture": "#top"},
+				"down": {"uv": [13, 2, 15, 12], "texture": "#bottom"}
+			}
+		},
+		{
+			"from": [0, 3, 0],
+			"to": [16, 5, 1],
+			"faces": {
+				"north": {"uv": [0, 11, 16, 13], "texture": "#side"},
+				"east": {"uv": [15, 11, 16, 13], "texture": "#side"},
+				"south": {"uv": [0, 0, 16, 2], "texture": "#top"},
+				"west": {"uv": [0, 11, 1, 13], "texture": "#side"},
+				"up": {"uv": [0, 0, 16, 1], "texture": "#top"},
+				"down": {"uv": [0, 15, 16, 16], "texture": "#top"}
+			}
+		},
+		{
+			"from": [0, 3, 15],
+			"to": [16, 5, 16],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 2], "texture": "#top"},
+				"east": {"uv": [0, 11, 1, 13], "texture": "#side"},
+				"south": {"uv": [0, 11, 16, 13], "texture": "#side"},
+				"west": {"uv": [15, 11, 16, 13], "texture": "#side"},
+				"up": {"uv": [0, 15, 16, 16], "texture": "#top"},
+				"down": {"uv": [0, 0, 16, 1], "texture": "#top"}
+			}
+		},
+		{
+			"from": [0, 3, 1],
+			"to": [1, 5, 15],
+			"faces": {
+				"east": {"uv": [1, 0, 15, 2], "texture": "#top"},
+				"west": {"uv": [1, 11, 15, 13], "texture": "#side"},
+				"up": {"uv": [0, 1, 1, 15], "texture": "#top"},
+				"down": {"uv": [0, 1, 1, 15], "texture": "#top"}
+			}
+		},
+		{
+			"from": [15, 3, 1],
+			"to": [16, 5, 15],
+			"faces": {
+				"east": {"uv": [1, 11, 15, 13], "texture": "#side"},
+				"west": {"uv": [1, 0, 15, 2], "texture": "#top"},
+				"up": {"uv": [15, 1, 16, 15], "texture": "#top"},
+				"down": {"uv": [15, 1, 16, 15], "texture": "#top"}
+			}
+		},
+		{
+			"from": [4, 2.1, 4],
+			"to": [12, 2.1, 12],
+			"shade": false,
+			"faces": {
+				"up": {"uv": [0, 0, 16, 16], "texture": "#feather"}
+			}
+		}
+	]
+}

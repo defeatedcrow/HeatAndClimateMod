@@ -12,6 +12,7 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.common.Tags;
 
@@ -35,8 +36,8 @@ public class MagicRecipeProvider extends RecipeProvider {
 				.pattern("XYX")
 				.pattern("XXX")
 				.define('X', Items.ARROW)
-				.define('Y', TagDC.ItemTag.EXTRACT_WHITE)
-				.unlockedBy("has_extract_white", has(TagDC.ItemTag.EXTRACT_WHITE))
+				.define('Y', TagDC.ItemTag.DROP_WHITE)
+				.unlockedBy("has_drop_white", has(TagDC.ItemTag.DROP_WHITE))
 				.save(cons, "dcs_climate:magic/craft_arrow_white");
 
 		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, MagicInit.ARROW_BLUE.get(), 8)
@@ -44,8 +45,8 @@ public class MagicRecipeProvider extends RecipeProvider {
 				.pattern("XYX")
 				.pattern("XXX")
 				.define('X', Items.ARROW)
-				.define('Y', TagDC.ItemTag.EXTRACT_BLUE)
-				.unlockedBy("has_extract_blue", has(TagDC.ItemTag.EXTRACT_BLUE))
+				.define('Y', TagDC.ItemTag.DROP_BLUE)
+				.unlockedBy("has_drop_blue", has(TagDC.ItemTag.DROP_BLUE))
 				.save(cons, "dcs_climate:magic/craft_arrow_blue");
 
 		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, MagicInit.ARROW_BLACK.get(), 8)
@@ -53,8 +54,8 @@ public class MagicRecipeProvider extends RecipeProvider {
 				.pattern("XYX")
 				.pattern("XXX")
 				.define('X', Items.ARROW)
-				.define('Y', TagDC.ItemTag.EXTRACT_BLACK)
-				.unlockedBy("has_extract_black", has(TagDC.ItemTag.EXTRACT_BLACK))
+				.define('Y', TagDC.ItemTag.DROP_BLACK)
+				.unlockedBy("has_drop_black", has(TagDC.ItemTag.DROP_BLACK))
 				.save(cons, "dcs_climate:magic/craft_arrow_black");
 
 		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, MagicInit.ARROW_RED.get(), 8)
@@ -62,8 +63,8 @@ public class MagicRecipeProvider extends RecipeProvider {
 				.pattern("XYX")
 				.pattern("XXX")
 				.define('X', Items.ARROW)
-				.define('Y', TagDC.ItemTag.EXTRACT_RED)
-				.unlockedBy("has_extract_red", has(TagDC.ItemTag.EXTRACT_RED))
+				.define('Y', TagDC.ItemTag.DROP_RED)
+				.unlockedBy("has_drop_red", has(TagDC.ItemTag.DROP_RED))
 				.save(cons, "dcs_climate:magic/craft_arrow_red");
 
 		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, MagicInit.ARROW_GREEN.get(), 8)
@@ -71,8 +72,8 @@ public class MagicRecipeProvider extends RecipeProvider {
 				.pattern("XYX")
 				.pattern("XXX")
 				.define('X', Items.ARROW)
-				.define('Y', TagDC.ItemTag.EXTRACT_GREEN)
-				.unlockedBy("has_extract_green", has(TagDC.ItemTag.EXTRACT_GREEN))
+				.define('Y', TagDC.ItemTag.DROP_GREEN)
+				.unlockedBy("has_drop_green", has(TagDC.ItemTag.DROP_GREEN))
 				.save(cons, "dcs_climate:magic/craft_arrow_green");
 
 		// seedbag
@@ -1269,6 +1270,22 @@ public class MagicRecipeProvider extends RecipeProvider {
 				.requires(Items.BUCKET)
 				.unlockedBy("has_extract_blue", has(TagDC.ItemTag.EXTRACT_BLUE))
 				.save(cons, "dcs_climate:magic/craft_blue_to_water");
+		
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, MagicInit.PUPPY_BALL.get(), 1)
+				.requires(TagDC.ItemTag.EXTRACT_BLACK)
+				.requires(TagDC.ItemTag.EXTRACT_BLUE)
+				.requires(TagDC.ItemTag.CLOTHS)
+				.requires(TagDC.ItemTag.CROP_COTTON)
+				.unlockedBy("has_cloth", has(TagDC.ItemTag.CLOTHS))
+				.save(cons, "dcs_climate:magic/puppy_ball_with_cotton");
+		
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, MagicInit.PUPPY_BALL.get(), 1)
+				.requires(TagDC.ItemTag.EXTRACT_BLACK)
+				.requires(TagDC.ItemTag.EXTRACT_BLUE)
+				.requires(TagDC.ItemTag.CLOTHS)
+				.requires(ItemTags.WOOL)
+				.unlockedBy("has_cloth", has(TagDC.ItemTag.CLOTHS))
+				.save(cons, "dcs_climate:magic/puppy_ball_with_wool");
 
 	}
 

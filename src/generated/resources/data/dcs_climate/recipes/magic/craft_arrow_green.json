@@ -6,7 +6,7 @@
       "item": "minecraft:arrow"
     },
     "Y": {
-      "tag": "dcs_climate:color_extracts/green"
+      "tag": "dcs_climate:color_drops/green"
     }
   },
   "pattern": [

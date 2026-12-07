@@ -18,7 +18,7 @@ public class MobEffectBird extends MobEffectDC {
 
 	@Override
 	public void applyEffectTick(LivingEntity liv, int amp) {
-		if (liv.level().isClientSide && liv instanceof Player player && camMovement(player)) {
+		if (liv.level().isClientSide && liv instanceof Player player && canMovement(player)) {
 			if (fish && player.isInWaterOrBubble()) {
 				if (ClimateCore.proxy.keyFowardPushed()) {
 					Vec3 v = player.getDeltaMovement();
@@ -87,7 +87,7 @@ public class MobEffectBird extends MobEffectDC {
 		return true;
 	}
 
-	private boolean camMovement(Player player) {
+	private boolean canMovement(Player player) {
 		return !player.isSleeping() && !player.isPassenger();
 	}
 }

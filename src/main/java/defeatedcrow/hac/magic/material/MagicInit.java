@@ -10,6 +10,7 @@ import defeatedcrow.hac.core.material.entity.ChairEntity;
 import defeatedcrow.hac.core.tag.TagDC;
 import defeatedcrow.hac.magic.client.gui.BlackRodMenu;
 import defeatedcrow.hac.magic.client.gui.BoringMenu;
+import defeatedcrow.hac.magic.material.block.MagicFireCauldron;
 import defeatedcrow.hac.magic.material.block.MagicScaffolding;
 import defeatedcrow.hac.magic.material.block.MagicSmallLight;
 import defeatedcrow.hac.magic.material.entity.ArrowBindPlant;
@@ -31,6 +32,7 @@ import defeatedcrow.hac.magic.material.entity.PictureEntityUB;
 import defeatedcrow.hac.magic.material.entity.PictureEntityUG;
 import defeatedcrow.hac.magic.material.entity.PictureEntityWR;
 import defeatedcrow.hac.magic.material.entity.PictureEntityWU;
+import defeatedcrow.hac.magic.material.entity.PuppyBallEntity;
 import defeatedcrow.hac.magic.material.entity.SilkyFairyEntity;
 import defeatedcrow.hac.magic.material.entity.SilkySmallBombEntity;
 import defeatedcrow.hac.magic.material.item.BoringSurveyItem;
@@ -39,6 +41,7 @@ import defeatedcrow.hac.magic.material.item.EXPSolidOrbItem;
 import defeatedcrow.hac.magic.material.item.InertElementItem;
 import defeatedcrow.hac.magic.material.item.MagicElementItem;
 import defeatedcrow.hac.magic.material.item.MagicMaterialItemDC;
+import defeatedcrow.hac.magic.material.item.PuppyBallItem;
 import defeatedcrow.hac.magic.material.item.arrow.BlackArrowItem;
 import defeatedcrow.hac.magic.material.item.arrow.BlueArrowItem;
 import defeatedcrow.hac.magic.material.item.arrow.GreenArrowItem;
@@ -130,13 +133,16 @@ public class MagicInit {
 	    = CoreInit.ENTITIES.register("bind_electric", () -> EntityType.Builder.<ChairEntity> of(ChairEntity::new, MobCategory.MISC).sized(1.0F, 0.25F).clientTrackingRange(8).updateInterval(20).build("bind_electric"));
 
 	public static final RegistryObject<EntityType<PhoenixLightEntity>> PHOENIX_LIGHT_ENTITY
-	    = CoreInit.ENTITIES.register("phoenix_light", () -> EntityType.Builder.<PhoenixLightEntity> of(PhoenixLightEntity::new, MobCategory.MISC).sized(1.0F, 1.0F).clientTrackingRange(12).updateInterval(20).build("phoenix_light"));
+	    = CoreInit.ENTITIES.register("phoenix_light", () -> EntityType.Builder.<PhoenixLightEntity> of(PhoenixLightEntity::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(32).updateInterval(20).build("phoenix_light"));
 
 	public static final RegistryObject<EntityType<SilkyFairyEntity>> SILKY_FAIRY_ENTITY
 	    = CoreInit.ENTITIES.register("silky_fairy", () -> EntityType.Builder.<SilkyFairyEntity> of(SilkyFairyEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(5).build("silky_fairy"));
 
 	public static final RegistryObject<EntityType<SilkySmallBombEntity>> SILKY_BOMB_ENTITY
 	    = CoreInit.ENTITIES.register("silky_bomb", () -> EntityType.Builder.<SilkySmallBombEntity> of(SilkySmallBombEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(5).build("silky_bomb"));
+
+	public static final RegistryObject<EntityType<PuppyBallEntity>> PUPPY_BALL_ENTITY
+	    = CoreInit.ENTITIES.register("puppy_ball", () -> EntityType.Builder.<PuppyBallEntity> of(PuppyBallEntity::new, MobCategory.CREATURE).sized(0.5F, 0.5F).clientTrackingRange(32).updateInterval(5).build("puppy_ball"));
 
 	public static final RegistryObject<EntityType<CrowTurretEntity>> CROW_TURRET
 	    = CoreInit.ENTITIES.register("crow_turret", () -> EntityType.Builder.<CrowTurretEntity> of(CrowTurretEntity::new, MobCategory.CREATURE).sized(1.0F, 1.0F).clientTrackingRange(32).updateInterval(5).build("crow_turret"));
@@ -200,6 +206,8 @@ public class MagicInit {
 	public static final RegistryObject<Item> ELEMENT_MANA = regItem("element_mana", () -> new MagicMaterialItemDC(MagicColor.NONE, "element_mana", Rarity.RARE, TagDC.ItemTag.MANA_ELEMENT).setDomain("magic"));
 
 	public static final RegistryObject<Item> EXP_GEM = regItem("exp_solid_orb", EXPSolidOrbItem::new);
+
+	public static final RegistryObject<Item> PUPPY_BALL = regItem("puppy_ball", () -> new PuppyBallItem(MagicColor.BLUE_BLACK, "puppy_ball", null));
 
 	public static final RegistryObject<Item> ARROW_WHITE = regItem("arrow_white", WhiteArrowItem::new);
 	public static final RegistryObject<Item> ARROW_BLUE = regItem("arrow_blue", BlueArrowItem::new);
@@ -295,6 +303,7 @@ public class MagicInit {
 
 	public static final RegistryObject<Block> SMALL_LIGHT = regNoTabBlock("magic_small_light", MagicSmallLight::new, null);
 	public static final RegistryObject<Block> SCAFFOLDING = regNoTabBlock("magic_scaffolding", MagicScaffolding::new, null);
+	public static final RegistryObject<Block> PHOENIX_CAULDRON = regNoTabBlock("phoenix_cauldron", MagicFireCauldron::new, null);
 
 	public static final RegistryObject<MenuType<BoringMenu>> BORING_SURVEY_MENU = register("dcs_boring_menu", (IContainerFactory<BoringMenu>) (id, playerInv, data) -> {
 		ItemStack held = playerInv.player.getMainHandItem();

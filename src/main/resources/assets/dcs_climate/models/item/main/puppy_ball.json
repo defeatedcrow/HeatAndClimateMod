@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "dcs_climate:item/magic/puppy_ball"
+  },
+  "parent": "minecraft:item/generated"
+}

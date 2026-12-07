@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class LeavesBlueberry extends LeavesCropBlockDC {
 
 	public LeavesBlueberry() {
-		super(CropType.ERICA, CropTier.RARE, false);
+		super(CropType.ERICA, CropTier.RARE, true);
 		this.setSeason(EnumSeason.SPRING_EARLY, EnumSeason.SUMMER_EARLY);
 		this.cropSeasons.add(EnumSeason.SUMMER_LATE);
 	}

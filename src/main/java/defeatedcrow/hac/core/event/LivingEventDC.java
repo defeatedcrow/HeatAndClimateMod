@@ -30,7 +30,6 @@ import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.eventbus.api.Event.Result;
@@ -113,9 +112,8 @@ public class LivingEventDC {
 					ServerLevel ls = (ServerLevel) event.getLevel();
 					List<? extends OwnableMagicEntity> list = MagicUtil.getMagicEntity(ls, MagicColor.WHITE);
 					for (OwnableMagicEntity target : list) {
-						Vec3 vec = Vec3.atCenterOf(target.chunkPosition().getMiddleBlockPosition(target.getBlockY()));
-						double d = entity.position().distanceToSqr(vec);
-						if (d <= 625D) {
+						//DCLogger.debugInfoLog("entity: " + entity.getName());
+						if (Math.abs(target.getBlockX() - entity.getBlockX()) < 32 && Math.abs(target.getBlockZ() - entity.getBlockZ()) < 32 && Math.abs(target.getBlockY() - entity.getBlockY()) < 32) {
 							flag = true;
 							break;
 						}

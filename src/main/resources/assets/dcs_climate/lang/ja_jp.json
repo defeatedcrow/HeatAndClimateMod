@@ -227,6 +227,8 @@
   "item.dcs_climate.magic.element_mana":"マナの結晶",
   
   "item.dcs_climate.magic.exp_solid_orb":"固形化EXPオーブ",
+  
+  "item.dcs_climate.magic.puppy_ball":"犬玉",
 
   "item.dcs_climate.magic.seedbag_white":"白の種袋",
   "item.dcs_climate.magic.seedbag_blue":"青の種袋",
@@ -2296,6 +2298,7 @@
 
   "block.dcs_climate.magic.magic_small_light":"魔法の光",
   "block.dcs_climate.magic.magic_scaffolding":"魔法の足場ブロック",
+  "block.dcs_climate.magic.phoenix_cauldron":"災払いの燭台",
 
     "## fluids":"",
   
@@ -2387,6 +2390,7 @@
   "entity.dcs_climate.magic_picture_ru":"赤・青の絵画",
   "entity.dcs_climate.magic_picture_gw":"緑・白の絵画",
   "entity.dcs_climate.magic_picture_gb":"緑・黒の絵画",
+  "entity.dcs_climate.puppy_balli":"犬玉",
 
     "## tips":"",
 
@@ -2584,6 +2588,8 @@
   "dcs.tip.exp_solid_orb":"100 EXP",
 
   "## magic_item_text":"",
+  
+  "dcs.tip.magic.puppy_ball":"おとり人形を召喚します。",
 
   "dcs.tip.inert_element":"条件に合う環境でプレイヤーが経験値を得ると、結晶が成長します。",
   "dcs.tip.inert_element.white":"『明るい日の下』",

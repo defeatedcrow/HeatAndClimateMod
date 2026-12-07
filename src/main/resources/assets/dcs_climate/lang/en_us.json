@@ -228,6 +228,8 @@
   "item.dcs_climate.magic.element_mana":"Mana Element",
   
   "item.dcs_climate.magic.exp_solid_orb":"Solid EXP Orb",
+  
+  "item.dcs_climate.magic.puppy_ball":"Puppy Ball",
 
   "item.dcs_climate.magic.seedbag_white":"White Seed Bag",
   "item.dcs_climate.magic.seedbag_blue":"Blue Seed Bag",
@@ -2294,6 +2296,7 @@
 
   "block.dcs_climate.magic.magic_small_light":"Mana Small Light",
   "block.dcs_climate.magic.magic_scaffolding":"Magic Scaffolding",
+  "block.dcs_climate.magic.phoenix_cauldron":"Sealing Light",
 
     "## fluids":"",
 
@@ -2385,6 +2388,7 @@
   "entity.dcs_climate.magic_picture_ru":"Red Blue Painting",
   "entity.dcs_climate.magic_picture_gw":"Green White Painting",
   "entity.dcs_climate.magic_picture_gb":"Green Black Painting",
+  "entity.dcs_climate.puppy_ball":"Puppy_Ball",
 
     "## tips":"",
 
@@ -2588,6 +2592,8 @@
   "dcs.tip.inert_element.red":"High-temperature",
   "dcs.tip.inert_element.green":"Surrounded by plants",
   "dcs.tip.active_element":"It can enchant items with the anvil.",
+  
+  "dcs.tip.magic.puppy_ball":"Summons a decoy plushie.",
 
   "dcs.tip.magic_arrow.name.white":"Light",
   "dcs.tip.magic_arrow.name.blue":"Freezing",

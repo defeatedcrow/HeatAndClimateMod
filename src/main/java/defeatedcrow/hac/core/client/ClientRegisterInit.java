@@ -378,10 +378,12 @@ import defeatedcrow.hac.magic.client.entity.RenderCrowTurret;
 import defeatedcrow.hac.magic.client.entity.RenderEmpty;
 import defeatedcrow.hac.magic.client.entity.RenderLightCauldron;
 import defeatedcrow.hac.magic.client.entity.RenderMagicPicture;
+import defeatedcrow.hac.magic.client.entity.RenderPuppyBall;
 import defeatedcrow.hac.magic.client.entity.RenderSilkySmallBomb;
 import defeatedcrow.hac.magic.client.model.CrowTurretModel;
 import defeatedcrow.hac.magic.client.model.LightCauldronModel;
 import defeatedcrow.hac.magic.client.model.MagicPictureModel;
+import defeatedcrow.hac.magic.client.model.PuppyBallModel;
 import defeatedcrow.hac.magic.client.model.SilkyBombModel;
 import defeatedcrow.hac.magic.material.MagicInit;
 import defeatedcrow.hac.magic.material.item.entity.PictureItemBR;
@@ -596,6 +598,7 @@ public class ClientRegisterInit {
 		event.registerLayerDefinition(RenderLightCauldron.TEX.getLayerLocation(), LightCauldronModel::createBodyLayer);
 		event.registerLayerDefinition(RenderCrowTurret.TEX.getLayerLocation(), CrowTurretModel::createBodyLayer);
 		event.registerLayerDefinition(RenderSilkySmallBomb.TEX.getLayerLocation(), SilkyBombModel::createBodyLayer);
+		event.registerLayerDefinition(RenderPuppyBall.TEX.getLayerLocation(), PuppyBallModel::createBodyLayer);
 		event.registerLayerDefinition(PictureItemWU.PICTURE.getLayerLocation(), MagicPictureModel::createBodyLayer);
 		event.registerLayerDefinition(PictureItemWR.PICTURE.getLayerLocation(), MagicPictureModel::createBodyLayer);
 		event.registerLayerDefinition(PictureItemUB.PICTURE.getLayerLocation(), MagicPictureModel::createBodyLayer);
@@ -1297,6 +1300,7 @@ public class ClientRegisterInit {
 		event.registerEntityRenderer(MagicInit.SILKY_FAIRY_ENTITY.get(), RenderEmpty::new);
 		event.registerEntityRenderer(MagicInit.SILKY_BOMB_ENTITY.get(), RenderSilkySmallBomb::new);
 		event.registerEntityRenderer(MagicInit.CROW_TURRET.get(), RenderCrowTurret::new);
+		event.registerEntityRenderer(MagicInit.PUPPY_BALL_ENTITY.get(), RenderPuppyBall::new);
 		event.registerEntityRenderer(MagicInit.MAGIC_PICTURE_WU.get(), RenderMagicPicture::new);
 		event.registerEntityRenderer(MagicInit.MAGIC_PICTURE_WR.get(), RenderMagicPicture::new);
 		event.registerEntityRenderer(MagicInit.MAGIC_PICTURE_UB.get(), RenderMagicPicture::new);
@@ -1340,8 +1344,8 @@ public class ClientRegisterInit {
 		ItemBlockRenderTypes.setRenderLayer(CoreInit.SPARKLING.getStillFluid().get(), RenderType.translucent());
 		ItemBlockRenderTypes.setRenderLayer(CoreInit.SPARKLING.getFlowingFluid().get(), RenderType.translucent());
 
-		ItemProperties
-		    .register(CoreInit.HARPOON_FLINT.get(), ResourceLocation.fromNamespaceAndPath("minecraft", "throwing"), (stack, level, living, i) -> (living != null && living.isUsingItem() && living.getUseItem() == stack ? 1.0F : 0.0F));
+		ItemProperties.register(CoreInit.HARPOON_FLINT.get(), ResourceLocation.fromNamespaceAndPath("minecraft", "throwing"),
+		    (stack, level, living, i) -> (living != null && living.isUsingItem() && living.getUseItem() == stack ? 1.0F : 0.0F));
 
 		ItemProperties.register(CoreInit.FISHING_ROD_STEEL.get(), ResourceLocation.fromNamespaceAndPath("minecraft", "cast"), (stack, level, living, i) -> {
 			if (living == null) {

@@ -38,6 +38,7 @@ import defeatedcrow.hac.food.recipe.FoodRecipeProvider;
 import defeatedcrow.hac.machine.recipe.MachineRecipeProvider;
 import defeatedcrow.hac.magic.material.MagicInit;
 import defeatedcrow.hac.magic.material.entity.CrowTurretEntity;
+import defeatedcrow.hac.magic.material.entity.PuppyBallEntity;
 import defeatedcrow.hac.magic.recipe.MagicRecipeProvider;
 import defeatedcrow.hac.plugin.PluginDC;
 import net.minecraft.core.HolderLookup;
@@ -163,6 +164,7 @@ public class ClimateCore {
 
 	public void attributeRegister(EntityAttributeCreationEvent event) {
 		event.put(MagicInit.CROW_TURRET.get(), CrowTurretEntity.createAttributes().build());
+		event.put(MagicInit.PUPPY_BALL_ENTITY.get(), PuppyBallEntity.createAttributes().build());
 	}
 
 	private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder().add(Registries.DAMAGE_TYPE, DamageTypeInit::bootstrap);

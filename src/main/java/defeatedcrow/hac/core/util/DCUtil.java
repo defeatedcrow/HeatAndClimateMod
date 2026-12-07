@@ -116,26 +116,28 @@ public class DCUtil {
 	}
 
 	public static float getPotionResistantData(LivingEntity living, boolean isCold) {
-		float prev = 0F;
-		if (!isCold && living.hasEffect(MobEffects.FIRE_RESISTANCE)) {
+		float heat = 0F;
+		float cold = 0F;
+		if (living.hasEffect(MobEffects.FIRE_RESISTANCE)) {
 			int f = living.getEffect(MobEffects.FIRE_RESISTANCE).getAmplifier() + 1;
-			prev += 4.0F * f;
+			heat += 4.0F * f;
 		}
-		if (isCold && living.hasEffect(CoreInit.COLD_RESISTANCE.get())) {
+		if (living.hasEffect(CoreInit.COLD_RESISTANCE.get())) {
 			int f = living.getEffect(CoreInit.COLD_RESISTANCE.get()).getAmplifier() + 1;
-			prev += 4.0F * f;
+			cold += 4.0F * f;
 		}
-
+		if (CoreInit.ATTRIBUTE_HEAT_RESISTANCE.isPresent() && living.getAttribute(CoreInit.ATTRIBUTE_HEAT_RESISTANCE.get()) != null) {
+			heat = (float) living.getAttribute(CoreInit.ATTRIBUTE_HEAT_RESISTANCE.get()).getValue();
+		}
+		if (CoreInit.ATTRIBUTE_COLD_RESISTANCE.isPresent() && living.getAttribute(CoreInit.ATTRIBUTE_COLD_RESISTANCE.get()) != null) {
+			cold = (float) living.getAttribute(CoreInit.ATTRIBUTE_COLD_RESISTANCE.get()).getValue();
+		}
 		// 濡れ状態
 		if (living.hasEffect(CoreInit.WET.get())) {
-			if (isCold) {
-				if (!living.isInWater())
-					prev -= 1.0F;
-			} else {
-				prev += 1.0F;
-			}
+			cold += living.isInWater() ? 0F : -1.0F;
+			heat += 1.0F;
 		}
-		return prev;
+		return isCold ? cold : heat;
 	}
 
 	public static boolean removeBadPotion(LivingEntity liv) {
@@ -374,7 +376,7 @@ public class DCUtil {
 			else if (isRiver)
 				replace = new ItemStack(Items.SALMON);
 			else
-				replace = new ItemStack(Items.STRING);
+				replace = new ItemStack(Items.SALMON);
 			if (!replace.isEmpty()) {
 				fishes.add(replace);
 			}
