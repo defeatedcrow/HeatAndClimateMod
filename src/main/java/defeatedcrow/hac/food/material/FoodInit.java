@@ -1097,8 +1097,10 @@ public class FoodInit {
 	public static final RegistryObject<Item> FEED_COMPOUND = regItem("animalfeed_compound", () -> new MaterialItemDC(AGRI, "animalfeed_compound", TagDC.ItemTag.FEED_COMPOUND).setDomain("food"));
 
 	public static final RegistryObject<Item> FOOD_FISH_POWDER = regItem("dust_fish_powder", () -> new FertilizerItemDC(AGRI, "dust_fish_powder", TagDC.ItemTag.FISH_POWDER).setDomain("food"));
-	public static final RegistryObject<Item> FOOD_LEAF_MOLD = regItem("dust_leaf_mold", () -> new FertilizerItemDC(AGRI, "dust_leaf_mold", TagDC.ItemTag.LEAF_MOLD).setDomain("food"));
+	public static final RegistryObject<Item> LEAF_MOLD = regItem("dust_leaf_mold", () -> new FertilizerItemDC(AGRI, "dust_leaf_mold", TagDC.ItemTag.LEAF_MOLD).setDomain("food"));
 	public static final RegistryObject<Item> FERTILIZER_MIXED = regItem("fertilizer_mixed", () -> new FertilizerItemDC(AGRI, "fertilizer_mixed", TagDC.ItemTag.FERTILIZER_ADV).setDomain("food"));
+
+	public static final RegistryObject<Item> BARK_MOLD = regItem("dust_bark_mold", () -> new MaterialItemDC(AGRI, "dust_bark_mold", TagDC.ItemTag.BARK_MOLD).setDomain("food"));
 
 	public static final RegistryObject<Item> BIOMASS_PELLET = regItem("bio_briquet_raw", () -> new MaterialItemDC(AGRI, "bio_briquet_raw", null).setDomain("food"));
 	public static final RegistryObject<Item> BIOMASS_BRIQUET = regItem("bio_briquet", () -> new MaterialItemDC(AGRI, "bio_briquet", null).setDomain("food"));
@@ -1487,19 +1489,21 @@ public class FoodInit {
 	public static final RegistryObject<Block> PLANK_RE_SORGHUM = regBlock("plank_reed_sorghum", () -> new PlankBlockDC("plank_reed_sorghum"), ItemTags.PLANKS);
 	public static final RegistryObject<Block> PLANK_LACQUERWARE = regBlock("plank_lacquerware", () -> new PlankBlockDC("plank_lacquerware"), ItemTags.PLANKS);
 
-	public static final RegistryObject<Block> CONT_DEFATTED_SOY = regCont("container_defatted_soy", () -> new LeafMoldBlock("container_defatted_soy"), TagDC.ItemTag.CONT_RESIDUES);
-	public static final RegistryObject<Block> CONT_PRESS_CAKE = regCont("container_press_cake", () -> new LeafMoldBlock("container_press_cake"), TagDC.ItemTag.CONT_RESIDUES);
-	public static final RegistryObject<Block> CONT_BRAN = regCont("container_bran", () -> new LeafMoldBlock("container_bran"), TagDC.ItemTag.CONT_RESIDUES);
-	public static final RegistryObject<Block> CONT_GERM = regCont("container_germ", () -> new LeafMoldBlock("container_germ"), TagDC.ItemTag.CONT_RESIDUES);
-	public static final RegistryObject<Block> CONT_BAGASSE = regCont("container_bagasse", () -> new LeafMoldBlock("container_bagasse"), TagDC.ItemTag.CONT_RESIDUES);
-	public static final RegistryObject<Block> CONT_DUST_WOOD = regCont("container_dust_wood", () -> new LeafMoldBlock("container_dust_wood"), TagDC.ItemTag.CONT_RESIDUES);
-	public static final RegistryObject<Block> CONT_DUST_PLANT = regCont("container_dust_plant", () -> new LeafMoldBlock("container_dust_plant"), TagDC.ItemTag.CONT_RESIDUES);
-	public static final RegistryObject<Block> CONT_ASH = regCont("container_ash", () -> new LeafMoldBlock("container_ash"), TagDC.ItemTag.CONT_ASH);
+	public static final RegistryObject<Block> CONT_DEFATTED_SOY = regCont("container_defatted_soy", () -> new LeavesContBlock("container_defatted_soy"), TagDC.ItemTag.CONT_RESIDUES);
+	public static final RegistryObject<Block> CONT_PRESS_CAKE = regCont("container_press_cake", () -> new LeavesContBlock("container_press_cake"), TagDC.ItemTag.CONT_RESIDUES);
+	public static final RegistryObject<Block> CONT_BRAN = regCont("container_bran", () -> new LeavesContBlock("container_bran"), TagDC.ItemTag.CONT_RESIDUES);
+	public static final RegistryObject<Block> CONT_GERM = regCont("container_germ", () -> new LeavesContBlock("container_germ"), TagDC.ItemTag.CONT_RESIDUES);
+	public static final RegistryObject<Block> CONT_BAGASSE = regCont("container_bagasse", () -> new LeavesContBlock("container_bagasse"), TagDC.ItemTag.CONT_RESIDUES);
+	public static final RegistryObject<Block> CONT_DUST_WOOD = regCont("container_dust_wood", () -> new LeavesContBlock("container_dust_wood"), TagDC.ItemTag.CONT_RESIDUES);
+	public static final RegistryObject<Block> CONT_DUST_PLANT = regCont("container_dust_plant", () -> new LeavesContBlock("container_dust_plant"), TagDC.ItemTag.CONT_RESIDUES);
+	public static final RegistryObject<Block> CONT_ASH = regCont("container_ash", () -> new LeavesContBlock("container_ash"), TagDC.ItemTag.CONT_ASH);
 
 	public static final RegistryObject<Block> CONT_LEAVES = regCont("container_leaves", () -> new LeavesContBlock("container_leaves"), TagDC.ItemTag.CONT_LEAVES);
 	public static final RegistryObject<Block> CONT_FALLEN_LEAVES = regCont("container_fallen_leaves", () -> new LeavesContBlock("container_fallen_leaves"), TagDC.ItemTag.CONT_LEAVES);
 	public static final RegistryObject<Block> CONT_WASTE = regCont("container_plant_wastes", () -> new LeavesContBlock("container_plant_wastes"), TagDC.ItemTag.CONT_LEAVES);
-	public static final RegistryObject<Block> CONT_LEAF_MOLD = regCont("container_leaf_mold", () -> new LeafMoldBlock("container_leaf_mold"), null);
+	public static final RegistryObject<Block> CONT_LEAF_MOLD = regCont("container_leaf_mold", () -> new LeafMoldBlock("container_leaf_mold", LEAF_MOLD), null);
+	public static final RegistryObject<Block> CONT_BARK = regCont("container_bark", () -> new LeavesContBlock("container_bark"), TagDC.ItemTag.CONT_BARK);
+	public static final RegistryObject<Block> CONT_BARK_MOLD = regCont("container_bark_mold", () -> new LeafMoldBlock("container_bark_mold", BARK_MOLD), null);
 
 	public static final RegistryObject<Block> CONT_BEESWAX = regCont("container_beeswax", () -> new WaxContBlock("container_beeswax"), TagDC.ItemTag.CONT_BEESWAX);
 	public static final RegistryObject<Block> CONT_TREEWAX = regCont("container_treewax", () -> new WaxContBlock("container_treewax"), TagDC.ItemTag.CONT_TREEWAX);

@@ -3,7 +3,7 @@
   "category": "building",
   "ingredients": [
     {
-      "tag": "forge:ingredients/leaf_mold"
+      "tag": "forge:gardening_materials/leaf_mold"
     },
     {
       "tag": "minecraft:sand"

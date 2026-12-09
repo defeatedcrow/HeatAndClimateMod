@@ -3,10 +3,10 @@
   "category": "misc",
   "ingredients": [
     {
-      "tag": "forge:ingredients/press_cake"
+      "tag": "forge:gardening_materials/press_cake"
     },
     {
-      "tag": "forge:ingredients/bran"
+      "tag": "forge:gardening_materials/bran"
     },
     {
       "tag": "forge:crops/cereals"

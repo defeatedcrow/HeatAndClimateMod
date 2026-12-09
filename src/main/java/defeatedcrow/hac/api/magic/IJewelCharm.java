@@ -18,7 +18,7 @@ public interface IJewelCharm extends IJewel {
 	 * DIFFENCE<br>
 	 * プレイヤーがダメージを受けたときに呼ばれ、軽減量を返す
 	 */
-	float reduceDamage(LivingEntity owner, DamageSource climateHeat, float damage, ItemStack charm);
+	float reduceDamage(LivingEntity owner, DamageSource source, float damage, ItemStack charm);
 
 	/**
 	 * DIFFENCE<br>

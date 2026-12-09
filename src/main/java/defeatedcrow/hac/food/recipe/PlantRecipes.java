@@ -205,7 +205,7 @@ public class PlantRecipes {
 		ComposterBlock.COMPOSTABLES.put(FoodInit.FEED_STRAW.get(), 0.5F);
 		ComposterBlock.COMPOSTABLES.put(FoodInit.FEED_HAY.get(), 0.5F);
 		ComposterBlock.COMPOSTABLES.put(FoodInit.FEED_COMPOUND.get(), 0.5F);
-		ComposterBlock.COMPOSTABLES.put(FoodInit.FOOD_LEAF_MOLD.get(), 0.85F);
+		ComposterBlock.COMPOSTABLES.put(FoodInit.LEAF_MOLD.get(), 0.85F);
 		ComposterBlock.COMPOSTABLES.put(FoodInit.FOOD_PRESS_CAKE.get(), 0.85F);
 		ComposterBlock.COMPOSTABLES.put(FoodInit.FOOD_FISH_POWDER.get(), 0.85F);
 		ComposterBlock.COMPOSTABLES.put(FoodInit.FERTILIZER_MIXED.get(), 1.0F);

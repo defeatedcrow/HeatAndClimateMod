@@ -1,21 +1,15 @@
 package defeatedcrow.hac.core.climate;
 
-import java.util.List;
-
 import defeatedcrow.hac.api.ClimateAPI;
 import defeatedcrow.hac.api.climate.DCAirflow;
 import defeatedcrow.hac.api.climate.DCHeatTier;
 import defeatedcrow.hac.api.climate.DCHumidity;
 import defeatedcrow.hac.api.climate.IClimate;
 import defeatedcrow.hac.api.climate.IHeatTile;
-import defeatedcrow.hac.api.magic.CharmType;
-import defeatedcrow.hac.api.magic.IJewelCharm;
 import defeatedcrow.hac.core.climate.register.BiomeClimateRegister;
 import defeatedcrow.hac.core.config.ConfigCommonBuilder;
 import defeatedcrow.hac.core.util.DCItemUtil;
 import defeatedcrow.hac.core.util.DCUtil;
-import defeatedcrow.hac.core.util.DamageSourceClimate;
-import defeatedcrow.hac.magic.MagicUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -83,15 +77,15 @@ public class ClientClimateData {
 		}
 
 		// charm
-		List<ItemStack> charms = MagicUtil.getCharms(player, CharmType.ALL);
-		for (ItemStack check : charms) {
-			IJewelCharm charm = (IJewelCharm) check.getItem();
-			if (isCold)
-				coldPrev += charm.reduceDamage(player, DamageSourceClimate.getInstance(world).getCold(), damage, check);
-			else
-				heatPrev += charm.reduceDamage(player, DamageSourceClimate.getInstance(world).getHeat(), damage, check);
-		}
-		charms.clear();
+		//		List<ItemStack> charms = MagicUtil.getCharms(player, CharmType.ALL);
+		//		for (ItemStack check : charms) {
+		//			IJewelCharm charm = (IJewelCharm) check.getItem();
+		//			if (isCold)
+		//				coldPrev += charm.reduceDamage(player, DamageSourceClimate.getInstance(world).getCold(), damage, check);
+		//			else
+		//				heatPrev += charm.reduceDamage(player, DamageSourceClimate.getInstance(world).getHeat(), damage, check);
+		//		}
+		//		charms.clear();
 
 		if (player.level().getDifficulty() != Difficulty.PEACEFUL || ConfigCommonBuilder.INSTANCE.enPeacefulDamage.get()) {
 			if (isCold) {

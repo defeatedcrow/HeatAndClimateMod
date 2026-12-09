@@ -1,4 +1,4 @@
-// 1.20.1	2026-10-22T00:25:19.7726881	Tags for minecraft:item mod id dcs_climate
+// 1.20.1	2026-12-10T00:24:58.2139798	Tags for minecraft:item mod id dcs_climate
 e02a4b0578cf2d6a6a5ca863a3119bd75f571254 data/dcs_climate/tags/items/andons.json
 05c427bae6c42fa3468413da8a796681e5a20abb data/dcs_climate/tags/items/battery_items.json
 d9d9545ada1b1449caa06b5c42f5cbb41da38cfb data/dcs_climate/tags/items/battery_items/middle.json
@@ -401,6 +401,7 @@ bc8e3dfc150330bbbb554aae26ea2558de5a978c data/forge/tags/items/dusts/borax.json
 b13dbf4fd1e87ec57a88d62a16a03085d63dc33f data/forge/tags/items/dusts/chromium.json
 b747d26e1c81e2b275fc8107a57eca8859d63538 data/forge/tags/items/dusts/coal.json
 16e8a24da3b367dc296923d827ae20e7feb99930 data/forge/tags/items/dusts/cobalt.json
+8d1f7c4077e2f2b5b364ca8403eee664a3934dcd data/forge/tags/items/dusts/construction_aggregate.json
 f90809735c9ebe3bb3a0c5a52e9159deb50bfc11 data/forge/tags/items/dusts/copper.json
 675ad700ec9ffde10f91a53edfb9b938e14ef667 data/forge/tags/items/dusts/crystal.json
 76e399ada59d5984d5b9d50fd535943018dd44f9 data/forge/tags/items/dusts/diamond.json
@@ -438,7 +439,7 @@ bd377eeba2aa3156ac2035d008cf6bb46ae6e4e8 data/forge/tags/items/dust_blocks/nicke
 b6bd6d179434f143c5c23709a509aff7bbceb04d data/forge/tags/items/dust_blocks/titanium_alloy.json
 e994390ddaf573b64ea1a5de1d6b4f1b059f7361 data/forge/tags/items/eggs.json
 25cb5fb083761a5951523f7ac997eaa1fb84649f data/forge/tags/items/fallen_leaves.json
-5cc570bb13b8d66af94d7c67fefdd9c4a992277f data/forge/tags/items/fertilizer.json
+a3f8ee4e31d6051e09b389bae29d936246ef9492 data/forge/tags/items/fertilizer.json
 a2365aef1cbc334b1fe049e17958cd44325cacca data/forge/tags/items/fertilizer_advanced.json
 4af2e61f9c0c54a24ed641bddd545a05fdda4f13 data/forge/tags/items/foods/boiled_rice.json
 67e3479ddc2e2e3fb2208c9b1618341e0418fcdd data/forge/tags/items/foods/bread.json
@@ -456,6 +457,19 @@ f41da129358fb1744bac124c3f2d3f1f382be0b6 data/forge/tags/items/foods/cooked_pota
 6bda0b31e05f29de3a64aa7e96b54a6131c162cb data/forge/tags/items/foods/dough.json
 6430e7f3f25f7f3c9e6b2a594c30c863c1abc31e data/forge/tags/items/foods/drinks.json
 1c36e857735a1d0e40bb810ef705900fc0fca276 data/forge/tags/items/foods/liquor.json
+f43c1c9e065b4705b8d518570d0101b61f589307 data/forge/tags/items/gardening_materials.json
+d952ef1b1fe160e61738f8b06d0dbd20ef27af4d data/forge/tags/items/gardening_materials/bagasse.json
+c940087712a6469e9e6aaa1f568eb0461b5b46f6 data/forge/tags/items/gardening_materials/bark_mold.json
+09375b55002fa7f1a307405ca3d8d46df8adc7b1 data/forge/tags/items/gardening_materials/bran.json
+a7e1f7e931e7d5fae01393bc4d1223f796ad7219 data/forge/tags/items/gardening_materials/defatted_soy.json
+9e97530fe000f9d1051b540640ec646633c5b291 data/forge/tags/items/gardening_materials/exclay.json
+3617483a5861a3ac43c8b29e77ca8c6423d16a7b data/forge/tags/items/gardening_materials/fish_powder.json
+81be48a76fef4b55b45ca2ce6eeddf85fdba036f data/forge/tags/items/gardening_materials/germ.json
+d8687a64488603dac471c7ea7b9d91784220351e data/forge/tags/items/gardening_materials/leaf_mold.json
+f25e9a59d489dff42aae4bd24fd794caffe73626 data/forge/tags/items/gardening_materials/mulch.json
+8674aaf5eb79eff9ef280c7d1afe37bfe80649c0 data/forge/tags/items/gardening_materials/perlite.json
+9afbab06872a024c1cd196b38abd36fdbf44b400 data/forge/tags/items/gardening_materials/press_cake.json
+2b356b3b5f687df6d82971cd598e912c52e3e5cc data/forge/tags/items/gardening_materials/residues.json
 f856a20c549995b7573681f13cef0b0c1141489b data/forge/tags/items/gems.json
 1dc28a103e837335c4ea900b117ec729a81f35b9 data/forge/tags/items/gems/agates.json
 538eddc0d54519c15055c7ac3be348ec752f07f8 data/forge/tags/items/gems/almandine.json
@@ -523,7 +537,6 @@ d3b550483f19afea8b512600d266ea1c0c617c17 data/forge/tags/items/ingots/steel.json
 b7a1f487a9ea53992619f74e53191409bb435cda data/forge/tags/items/ingredients/anko.json
 95e633e6cf17d7c46d9dc5443a222b21782af13c data/forge/tags/items/ingredients/aroma_rice.json
 29f04ee2b19f29f1c3add1db803db9ee116ae52b data/forge/tags/items/ingredients/bacon.json
-d952ef1b1fe160e61738f8b06d0dbd20ef27af4d data/forge/tags/items/ingredients/bagasse.json
 57abfa3c07365f674ce01582a53347662762e246 data/forge/tags/items/ingredients/bamboo_shoot.json
 c8ae00487769cc8af31edfa00b8ec67148460290 data/forge/tags/items/ingredients/barley.json
 6a08bea75f62dd133e4b73a34bd90bcdc3e90252 data/forge/tags/items/ingredients/basesoup.json
@@ -533,7 +546,6 @@ ef0eae57eace67ac0bee0bd569b02852ec51a320 data/forge/tags/items/ingredients/beesw
 a5153583ad173c677ea675dcdfbfce5fd9415493 data/forge/tags/items/ingredients/bone_chicken.json
 a79b13aa1014c090ce43b59368bdeab486b6e18c data/forge/tags/items/ingredients/bone_cow.json
 c132f42bec7448cf84f31d99f4601dd3254dda86 data/forge/tags/items/ingredients/bone_pig.json
-09375b55002fa7f1a307405ca3d8d46df8adc7b1 data/forge/tags/items/ingredients/bran.json
 11d306c85e971475428486ab917e79e40d5eb1bd data/forge/tags/items/ingredients/bread_grains.json
 7f9a94274273b8c608a0835dbc99f48473a271c3 data/forge/tags/items/ingredients/buckwheat.json
 10fe51ead2ba137817409292e721591f8e0774b4 data/forge/tags/items/ingredients/butter.json
@@ -551,21 +563,18 @@ b39f47d440f4d5de548a7a68bb950dac038757a7 data/forge/tags/items/ingredients/cornm
 84f29f6f249d3746bb3c88d0f5aa93cfb9e5da58 data/forge/tags/items/ingredients/creams.json
 887843a2a0138ee6152f7de6e9fe8ed2e90c7983 data/forge/tags/items/ingredients/crepe_batter.json
 fe39c3673566dcce104a80287fa831c42ae0a651 data/forge/tags/items/ingredients/custard.json
-a7e1f7e931e7d5fae01393bc4d1223f796ad7219 data/forge/tags/items/ingredients/defatted_soy.json
 20f35553344d95c91435310c4870f7d491e49366 data/forge/tags/items/ingredients/doubanjiang.json
 5dcf8578c7a883a957498c9fc7f0777daf7b2dc1 data/forge/tags/items/ingredients/empty_pack.json
 380a3210141c17064dda3a67dc2ddd05f28fc39d data/forge/tags/items/ingredients/fat.json
 41c618c43be9aa8cca23172534c525714964d952 data/forge/tags/items/ingredients/fiber_plant.json
 0d39e4788d899c78509c16840db8708502a2c8d8 data/forge/tags/items/ingredients/fiber_wood.json
 cad896b02570a86ef2ac72664cff96bbef66861b data/forge/tags/items/ingredients/fishes_with_roe.json
-3617483a5861a3ac43c8b29e77ca8c6423d16a7b data/forge/tags/items/ingredients/fish_powder.json
 5cb7c0ceba1e9ae3e8a15fb2b613c200ae611f11 data/forge/tags/items/ingredients/flathead.json
 44b51029360bf4869123e5f85033d481aaa1c244 data/forge/tags/items/ingredients/flounder.json
 b5fa4677c173db0c1b86f2bd1f896d5afa9cff9d data/forge/tags/items/ingredients/fluit_jam.json
 0e998f2eb476744fe2a7172698162448bc19b96c data/forge/tags/items/ingredients/fried_tofu.json
 3b6a87a66dfdf093d97d6771149dcc2f834351a9 data/forge/tags/items/ingredients/frog.json
 3cfcf453c01724a7c3def7799b2529a6cd3f1258 data/forge/tags/items/ingredients/geratine.json
-81be48a76fef4b55b45ca2ce6eeddf85fdba036f data/forge/tags/items/ingredients/germ.json
 d11877caa71354aff8ccabd2b735c241c5e4c640 data/forge/tags/items/ingredients/giblets.json
 5ece762e921a0d9eb50d8572d2f9a806321746c4 data/forge/tags/items/ingredients/grouper.json
 bcf6d54c8eaed7d31c4395734728edbf37bbfe89 data/forge/tags/items/ingredients/gurnard.json
@@ -577,7 +586,6 @@ b3f2d6adaedeb2a4022aa6fda6e323a8f27f19d9 data/forge/tags/items/ingredients/ketch
 2b8b4e2707db077d799c091eb69dd4f6f0ac7624 data/forge/tags/items/ingredients/konjac.json
 b288d6adc94b8b2703e737fac0ffa280cc182194 data/forge/tags/items/ingredients/krill.json
 1431c808a6e3ccafba38f4b3fce89347d2c7394d data/forge/tags/items/ingredients/kukui_nuts.json
-d8687a64488603dac471c7ea7b9d91784220351e data/forge/tags/items/ingredients/leaf_mold.json
 837ce6b2b9bfc1310eab5769067cd1025020856e data/forge/tags/items/ingredients/mackerel.json
 9c1e25492545b63f522b5e05ebe327ab7975ae64 data/forge/tags/items/ingredients/makomotake.json
 9e144c44e8147464a2d3e009fdff51b40f1a0d5e data/forge/tags/items/ingredients/mallow_calyces.json
@@ -602,7 +610,6 @@ c4a54f9f01f2ca15264a2da70660f6807111d43c data/forge/tags/items/ingredients/pasta
 03217eec27ed9d6a8d8edc8e0f49f393314901ef data/forge/tags/items/ingredients/plant_oil.json
 6b4103ab6eb3ba8625def1391dc8287a3424a9bf data/forge/tags/items/ingredients/powder_coffee.json
 dee4d7f3121a11f25e7e37bc299ffbcc911e8789 data/forge/tags/items/ingredients/prawn.json
-9afbab06872a024c1cd196b38abd36fdbf44b400 data/forge/tags/items/ingredients/press_cake.json
 52152b03a15d513445f1663289bdfb0efce92ba4 data/forge/tags/items/ingredients/preudo_cereals.json
 d14710b6121edb04c184b88cb21ce8d106aafd32 data/forge/tags/items/ingredients/raw_beef.json
 3acc48b98a61c64992c20898e3cda550f0dac516 data/forge/tags/items/ingredients/raw_chicken.json
@@ -618,7 +625,6 @@ ed812d11a070d92ca88d1d889a167aa4dcda4159 data/forge/tags/items/ingredients/raw_r
 bd928ddfbd630ca3abfd792d4214fab0a6d9f54a data/forge/tags/items/ingredients/raw_salmon.json
 196d96e53f2152f93e8267ea92d34ad04804368e data/forge/tags/items/ingredients/raw_sausage.json
 571c3c8a789460f483c19b20c15048e6d62b87a3 data/forge/tags/items/ingredients/rennet.json
-a65361a6ac85412452709ee084685eac0c176b13 data/forge/tags/items/ingredients/residues.json
 f0a7de2ac7c1eaf5866890f0e534cfa52f0037bd data/forge/tags/items/ingredients/rice.json
 53e27b384ae930eadb30b6ba0114631bfb717ffd data/forge/tags/items/ingredients/rices.json
 b95c3f108e8190bf8257a659a2b31ebf5459ea0a data/forge/tags/items/ingredients/rice_cake.json
@@ -806,12 +812,13 @@ fc6723cf57dbbe205fa25c542007e4907277ea5c data/forge/tags/items/shears.json
 d008aafae145de3f68713ad4c0dc017f11ade104 data/forge/tags/items/soaps.json
 69a564f2648b5b46ce683320ba14ad5b2e6ea771 data/forge/tags/items/soaps/magic.json
 6e36aac6c9c4b9b6b6ce4dcde367d4e978fa6ac4 data/forge/tags/items/soaps/olive.json
-bf207bb1e1839bd7ed1b46d93113d6d9a0a3dd6c data/forge/tags/items/storage_blocks.json
+60c47db9de6087956b7812f4559fb35501142b6c data/forge/tags/items/storage_blocks.json
 fe99af2f5f149521b2d03ded72573562321e122b data/forge/tags/items/storage_blocks/almandine.json
 0414b1767326cef707dad988aff98808c46c5dc1 data/forge/tags/items/storage_blocks/aluminum.json
 d46a44edb72aff635100691c23101b3e54a44a8b data/forge/tags/items/storage_blocks/amazonite.json
 51ff78f227b2e84a30e619d169f3cf91e0664f78 data/forge/tags/items/storage_blocks/aquamarine.json
 3b78605e06200542fbacf5dbe48221c9fae05098 data/forge/tags/items/storage_blocks/ash.json
+d7f4a80878aa3096e89cadf39d1aa4b50be69551 data/forge/tags/items/storage_blocks/bark.json
 4635f7d766c0beaf8d1d8364187c3c391ed76914 data/forge/tags/items/storage_blocks/beef.json
 4ee9fc39ec4f1d1505a85dda12bdb4e5fb0fb6a3 data/forge/tags/items/storage_blocks/beeswax.json
 0b69a8413f7c0b95df88c61864d07867ac39dbc5 data/forge/tags/items/storage_blocks/blaze_rod.json

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#forge:animal_feeds/hay",
+    "#forge:animal_feeds/straw",
+    "#forge:dusts/wood",
+    "#forge:ingredients/fiber_wood",
+    "#forge:ingredients/fiber_plant"
+  ]
+}

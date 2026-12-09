@@ -300,6 +300,8 @@ public class TagDC {
 
 		public static final TagKey<Item> DUST_ALKALI = itemTag("dusts/alkali");
 
+		public static final TagKey<Item> AGGREGATE = itemTag("dusts/construction_aggregate");
+
 		public static final TagKey<Item> INGOT_BRASS = itemTag("ingots/brass");
 		public static final TagKey<Item> INGOT_BRONZE = itemTag("ingots/bronze");
 		public static final TagKey<Item> INGOT_ALUMINUM = itemTag("ingots/aluminum");
@@ -872,14 +874,19 @@ public class TagDC {
 		public static final TagKey<Item> CLOTH_RUBBER = itemTag("clothes/rubber");
 		public static final TagKey<Item> CLOTHS = itemTag("clothes");
 
-		public static final TagKey<Item> FISH_POWDER = itemTag("ingredients/fish_powder");
-		public static final TagKey<Item> DEFATTED_SOY = itemTag("ingredients/defatted_soy");
-		public static final TagKey<Item> PRESS_CAKE = itemTag("ingredients/press_cake");
-		public static final TagKey<Item> LEAF_MOLD = itemTag("ingredients/leaf_mold");
-		public static final TagKey<Item> BRAN = itemTag("ingredients/bran");
-		public static final TagKey<Item> GERM = itemTag("ingredients/germ");
-		public static final TagKey<Item> BAGASSE = itemTag("ingredients/bagasse");
-		public static final TagKey<Item> RESIDUES = itemTag("ingredients/residues");
+		public static final TagKey<Item> FISH_POWDER = itemTag("gardening_materials/fish_powder");
+		public static final TagKey<Item> DEFATTED_SOY = itemTag("gardening_materials/defatted_soy");
+		public static final TagKey<Item> PRESS_CAKE = itemTag("gardening_materials/press_cake");
+		public static final TagKey<Item> LEAF_MOLD = itemTag("gardening_materials/leaf_mold");
+		public static final TagKey<Item> BRAN = itemTag("gardening_materials/bran");
+		public static final TagKey<Item> GERM = itemTag("gardening_materials/germ");
+		public static final TagKey<Item> BAGASSE = itemTag("gardening_materials/bagasse");
+		public static final TagKey<Item> RESIDUES = itemTag("gardening_materials/residues");
+		public static final TagKey<Item> BARK_MOLD = itemTag("gardening_materials/bark_mold");
+		public static final TagKey<Item> PERLITE = itemTag("gardening_materials/perlite");
+		public static final TagKey<Item> EXCLAY = itemTag("gardening_materials/exclay");
+		public static final TagKey<Item> MULCH = itemTag("gardening_materials/mulch");
+		public static final TagKey<Item> GARDENING_MATERIALS = itemTag("gardening_materials");
 
 		public static final TagKey<Item> FEED_HAY = itemTag("animal_feeds/hay");
 		public static final TagKey<Item> FEED_STRAW = itemTag("animal_feeds/straw");
@@ -1039,6 +1046,9 @@ public class TagDC {
 		public static final TagKey<Item> CONT_WAX = itemTag("storage_blocks/wax");
 		public static final TagKey<Item> CONT_RESIDUES = itemTag("storage_blocks/residues");
 		public static final TagKey<Item> CONT_ASH = itemTag("storage_blocks/ash");
+		public static final TagKey<Item> CONT_LEAF_MOLD = itemTag("storage_blocks/leaf_mold");
+		public static final TagKey<Item> CONT_BARK = itemTag("storage_blocks/bark");
+		public static final TagKey<Item> CONT_BARK_MOLD = itemTag("storage_blocks/bark_mold");
 
 		public static final TagKey<Item> CONT_APPLE = itemTag("storage_blocks/crops/apple");
 		public static final TagKey<Item> CONT_CARROT = itemTag("storage_blocks/crops/carrot");

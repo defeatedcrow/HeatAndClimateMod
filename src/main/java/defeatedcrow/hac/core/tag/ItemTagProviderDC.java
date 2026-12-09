@@ -71,6 +71,10 @@ public class ItemTagProviderDC extends ItemTagsProvider {
 					tag(Tags.Items.STORAGE_BLOCKS).addTag(item.getPairTag());
 				}
 
+				if (TagUtil.isMatch("forge", "gardening_materials", item.getPairTag())) {
+					tag(TagDC.ItemTag.GARDENING_MATERIALS).addTag(item.getPairTag());
+				}
+
 			}
 
 			if (item instanceof ItemFoodDC && ((ItemFoodDC) item).isRawFood()) {
@@ -408,6 +412,8 @@ public class ItemTagProviderDC extends ItemTagsProvider {
 		tag(TagDC.ItemTag.RESIDUES).addTags(TagDC.ItemTag.DUST_PLANT, TagDC.ItemTag.PRESS_CAKE, TagDC.ItemTag.DEFATTED_SOY, TagDC.ItemTag.DUST_WOOD, TagDC.ItemTag.BRAN, TagDC.ItemTag.GERM, TagDC.ItemTag.BAGASSE, TagDC.ItemTag.FEED_HAY,
 		    TagDC.ItemTag.FEED_STRAW, TagDC.ItemTag.FALLEN_LEAVES, ItemTags.LEAVES);
 
+		tag(TagDC.ItemTag.MULCH).addTags(TagDC.ItemTag.FEED_HAY, TagDC.ItemTag.FEED_STRAW, TagDC.ItemTag.DUST_WOOD, TagDC.ItemTag.FIBER_WOOD, TagDC.ItemTag.FIBER_PLANT);
+
 		tag(TagDC.ItemTag.FEEDS).addTags(TagDC.ItemTag.FEED_COMPOUND, TagDC.ItemTag.FEED_HAY, TagDC.ItemTag.FEED_STRAW, TagDC.ItemTag.FEED_SILAGE);
 
 		tag(TagDC.ItemTag.STRING_PLANTS).addTags(TagDC.ItemTag.STRING_GRASS, TagDC.ItemTag.STRING_TREE);
@@ -415,6 +421,8 @@ public class ItemTagProviderDC extends ItemTagsProvider {
 		tag(TagDC.ItemTag.CLOTHS).addTags(TagDC.ItemTag.CLOTH_PLANT, TagDC.ItemTag.CLOTH_COTTON, TagDC.ItemTag.CLOTH_WOOL);
 
 		tag(Tags.Items.RODS_WOODEN).addTags(TagDC.ItemTag.STICK_SORGHUM);
+
+		tag(TagDC.ItemTag.AGGREGATE).addTags(TagDC.ItemTag.PERLITE, TagDC.ItemTag.EXCLAY);
 
 		// foods
 		tag(TagDC.ItemTag.HAC_BREAD).addTags(TagDC.ItemTag.HAC_BREAD_PLANE, TagDC.ItemTag.HAC_BREAD_SANDWICH);

@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "forge:dyes/green"
+    },
+    {
+      "tag": "forge:sand"
+    },
+    {
+      "tag": "forge:sand"
+    },
+    {
+      "tag": "forge:sand"
+    },
+    {
+      "tag": "forge:sand"
+    },
+    {
+      "tag": "forge:dusts/construction_aggregate"
+    },
+    {
+      "tag": "forge:dusts/construction_aggregate"
+    },
+    {
+      "tag": "forge:dusts/construction_aggregate"
+    },
+    {
+      "tag": "forge:dusts/construction_aggregate"
+    }
+  ],
+  "result": {
+    "item": "minecraft:green_concrete_powder"
+  }
+}

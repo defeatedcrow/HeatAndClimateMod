@@ -59,6 +59,7 @@ public class ContainerRecipes {
 		list.add(new Cont("dust_wood", FoodInit.CONT_DUST_WOOD, () -> FoodInit.DUST_WOOD.get().asItem(), () -> TagDC.ItemTag.DUMMY));
 		list.add(new Cont("dust_plant", FoodInit.CONT_DUST_PLANT, () -> FoodInit.DUST_PLANT.get().asItem(), () -> TagDC.ItemTag.DUMMY));
 		list.add(new Cont("ash", FoodInit.CONT_ASH, () -> FoodInit.DUST_ASH.get().asItem(), () -> TagDC.ItemTag.DUMMY));
+		list.add(new Cont("bark", FoodInit.CONT_BARK, () -> FoodInit.BARK_OAK.get().asItem(), () -> TagDC.ItemTag.BARKS));
 
 		list.add(new Cont("crop_apple", FoodInit.CONT_CROP_APPLE, () -> Items.APPLE, () -> TagDC.ItemTag.CROP_APPLE));
 		list.add(new Cont("crop_carrot", FoodInit.CONT_CROP_CARROT, () -> Items.CARROT, () -> Tags.Items.CROPS_CARROT));
@@ -96,10 +97,6 @@ public class ContainerRecipes {
 		pairs = list.build();
 	}
 
-	public record Cont(
-	    String name,
-	    Supplier<Block> output,
-	    Supplier<Item> input,
-	    Supplier<TagKey<Item>> inputTag) {}
+	public record Cont(String name, Supplier<Block> output, Supplier<Item> input, Supplier<TagKey<Item>> inputTag) {}
 
 }

@@ -21,7 +21,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.HumanoidArm;
@@ -35,7 +34,6 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.PushReaction;
 
 public class PuppyBallEntity extends LivingEntity {
@@ -268,12 +266,6 @@ public class PuppyBallEntity extends LivingEntity {
 			explosion.finalizeExplosion(true);
 		}
 		this.kill();
-	}
-
-	@Override
-	public void kill() {
-		this.remove(Entity.RemovalReason.KILLED);
-		this.gameEvent(GameEvent.ENTITY_DIE);
 	}
 
 	private void playBrokenSound() {

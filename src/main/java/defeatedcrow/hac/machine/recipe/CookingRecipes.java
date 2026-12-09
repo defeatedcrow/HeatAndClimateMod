@@ -1067,7 +1067,13 @@ public class CookingRecipes {
 		    ImmutableList.of(Ingredient.of(TagDC.ItemTag.ANIMAL_FAT), Ingredient.of(TagDC.ItemTag.DUST_ALKALI), Ingredient.of(TagDC.ItemTag.MANA_DROPS)));
 
 		// fermentation
-		DeviceRecipeList.addFermentationRecipe(1, RecipeTypeDC.FERMENTATION, new ItemStack(FoodInit.FOOD_LEAF_MOLD.get(), 3), ItemStack.EMPTY, 0, FluidStack.EMPTY, tags, ImmutableList.of(Ingredient.of(TagDC.ItemTag.CONT_LEAVES)));
+		DeviceRecipeList.addFermentationRecipe(1, RecipeTypeDC.FERMENTATION, new ItemStack(FoodInit.LEAF_MOLD.get(), 3), ItemStack.EMPTY, 0, FluidStack.EMPTY, tags, ImmutableList.of(Ingredient.of(TagDC.ItemTag.CONT_LEAVES)));
+
+		DeviceRecipeList.addFermentationRecipe(1, RecipeTypeDC.FERMENTATION, new ItemStack(FoodInit.BARK_MOLD.get(), 3), ItemStack.EMPTY, 0, FluidStack.EMPTY, tags, ImmutableList.of(Ingredient.of(TagDC.ItemTag.CONT_BARK)));
+
+		DeviceRecipeList.addFermentationRecipe(2, RecipeTypeDC.FERMENTATION, new ItemStack(FoodInit.LEAF_MOLD.get(), 1), ItemStack.EMPTY, 0, FluidStack.EMPTY, tags, ImmutableList.of(Ingredient.of(TagDC.ItemTag.FALLEN_LEAVES)));
+
+		DeviceRecipeList.addFermentationRecipe(2, RecipeTypeDC.FERMENTATION, new ItemStack(FoodInit.BARK_MOLD.get(), 1), ItemStack.EMPTY, 0, FluidStack.EMPTY, tags, ImmutableList.of(Ingredient.of(TagDC.ItemTag.BARKS)));
 
 		DeviceRecipeList.addFermentationRecipe(1, RecipeTypeDC.FERMENTATION, new ItemStack(Items.BLUE_DYE, 1), ItemStack.EMPTY, 0, FluidStack.EMPTY, tags, ImmutableList.of(Ingredient.of(TagDC.ItemTag.CROP_GARDENIA)));
 

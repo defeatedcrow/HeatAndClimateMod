@@ -42,6 +42,10 @@ public class VanillaRecipeProvider extends RecipeProvider {
 			mortarGemRecipes(cons, gem);
 		}
 
+		for (MaterialRecipes.Concrete col : MaterialRecipes.CONCRETE_VARIANT) {
+			colorRecipes(cons, col);
+		}
+
 		for (MillsDC.Crops crop : MillsDC.INSTANCE.cropRecipe) {
 			mortarMillsRecipes(cons, crop);
 		}
@@ -123,6 +127,9 @@ public class VanillaRecipeProvider extends RecipeProvider {
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.QUARTZ, 4).requires(Blocks.QUARTZ_BLOCK).requires(CoreInit.MORTAR.get()).requires(CoreInit.SIEVE.get()).group("crusher_mortar")
 		    .unlockedBy("has_block_quartz", has(Blocks.QUARTZ_BLOCK)).save(cons, "dcs_climate:core/sieve_block_quartz");
+
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, CoreInit.DUST_EXCLAY.get(), 1).requires(ItemTags.TERRACOTTA).requires(CoreInit.MORTAR.get()).group("crusher_mortar").unlockedBy("has_terracotta", has(ItemTags.TERRACOTTA))
+		    .save(cons, "dcs_climate:core/morter_terracotta");
 
 	}
 
@@ -410,6 +417,12 @@ public class VanillaRecipeProvider extends RecipeProvider {
 
 	}
 
+	private static void colorRecipes(Consumer<FinishedRecipe> cons, MaterialRecipes.Concrete col) {
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, col.concrete().get(), 1).requires(col.color().getTag()).requires(Tags.Items.SAND).requires(Tags.Items.SAND).requires(Tags.Items.SAND).requires(Tags.Items.SAND)
+		    .requires(TagDC.ItemTag.AGGREGATE).requires(TagDC.ItemTag.AGGREGATE).requires(TagDC.ItemTag.AGGREGATE).requires(TagDC.ItemTag.AGGREGATE).unlockedBy("has_aggregate", has(TagDC.ItemTag.AGGREGATE))
+		    .save(cons, "dcs_climate:core/concrete_aggregate_" + col.color().getName());
+	}
+
 	private static void smeltingRecipes(Consumer<FinishedRecipe> cons) {
 
 		smeltingRecipe(cons, Ingredient.of(Tags.Items.GRAVEL), Items.FLINT, 200, "gem_flint", Items.GRAVEL, "has_gravel");
@@ -426,6 +439,8 @@ public class VanillaRecipeProvider extends RecipeProvider {
 		smeltingRecipe(cons, Ingredient.of(TagDC.ItemTag.DUSTBLOCK_BRASS), CoreInit.METALBLOCK_BRASS.get().asItem(), 200, "container_brass", CoreInit.DUSTBLOCK_BRASS.get().asItem(), "has_dustblock_brass");
 		smeltingRecipe(cons, Ingredient.of(TagDC.ItemTag.DUSTBLOCK_BRONZE), CoreInit.METALBLOCK_BRONZE.get().asItem(), 200, "container_bronze", CoreInit.DUSTBLOCK_BRONZE.get().asItem(), "has_dustblock_bronze");
 		smeltingRecipe(cons, Ingredient.of(TagDC.ItemTag.DUSTBLOCK_SILVER), CoreInit.METALBLOCK_SILVER.get().asItem(), 200, "container_silver", CoreInit.DUSTBLOCK_SILVER.get().asItem(), "has_dustblock_silver");
+
+		smeltingRecipe(cons, Ingredient.of(Tags.Items.OBSIDIAN), CoreInit.DUST_PERLITE.get(), 200, "dust_perlite", CoreInit.DUST_PERLITE.get(), "has_obsidian");
 
 		// アルミ建材の還元
 		smeltingRecipe(cons, Ingredient.of(BuildInit.SLAB_METAL.get()), CoreInit.INGOT_ALUMINUM.get(), 200, "reduction_slab_metal", BuildInit.SLAB_METAL.get().asItem(), "has_slab_metal");

@@ -24,10 +24,10 @@ public class MobEffectHeatResistance extends MobEffectDC {
 
 	@Override
 	public Map<Attribute, AttributeModifier> getAttributeModifiers() {
-		if (isCold && attributeModifierMap.isEmpty() && CoreInit.ATTRIBUTE_COLD_RESISTANCE.isPresent()) {
+		if (isCold && attributeModifierMap.isEmpty()) {
 			AttributeModifier attribute = new AttributeModifier(MobEffectDC.COLD_RESISTANCE_MODIFIER, this::getDescriptionId, 4.0F, AttributeModifier.Operation.ADDITION);
 			this.attributeModifierMap.put(CoreInit.ATTRIBUTE_COLD_RESISTANCE.get(), attribute);
-		} else if (attributeModifierMap.isEmpty() && CoreInit.ATTRIBUTE_HEAT_RESISTANCE.isPresent()) {
+		} else if (attributeModifierMap.isEmpty()) {
 			AttributeModifier attribute = new AttributeModifier(MobEffectDC.HEAT_RESISTANCE_MODIFIER, this::getDescriptionId, 4.0F, AttributeModifier.Operation.ADDITION);
 			this.attributeModifierMap.put(CoreInit.ATTRIBUTE_HEAT_RESISTANCE.get(), attribute);
 		}

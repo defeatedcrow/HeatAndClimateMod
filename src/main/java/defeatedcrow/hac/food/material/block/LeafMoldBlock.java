@@ -1,6 +1,7 @@
 package defeatedcrow.hac.food.material.block;
 
 import java.util.List;
+import java.util.function.Supplier;
 
 import javax.annotation.Nullable;
 
@@ -13,7 +14,6 @@ import defeatedcrow.hac.core.json.JsonModelDC;
 import defeatedcrow.hac.core.json.JsonModelSimpleDC;
 import defeatedcrow.hac.core.material.block.BlockDC;
 import defeatedcrow.hac.core.util.DCUtil;
-import defeatedcrow.hac.food.material.FoodInit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -22,6 +22,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SoundType;
@@ -29,25 +30,30 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraftforge.common.Tags;
 
 public class LeafMoldBlock extends BlockDC implements IRapidCollectables {
 
 	final String name;
 	private String domain = "container";
+	private final Supplier<Item> dropItem;
 
-	public LeafMoldBlock(String s) {
+	public LeafMoldBlock(String s, Supplier<Item> drop) {
 		super(getProp());
 		name = s;
+		dropItem = drop;
 	}
 
 	public static BlockBehaviour.Properties getProp() {
 		return BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).instabreak().sound(SoundType.GRASS);
 	}
 
+	private Item getItem() {
+		return dropItem != null ? dropItem.get() : Items.AIR;
+	}
+
 	@Override
 	public ItemStack getMainDrop() {
-		return new ItemStack(FoodInit.FOOD_LEAF_MOLD.get());
+		return new ItemStack(getItem());
 	}
 
 	@Override
@@ -64,7 +70,7 @@ public class LeafMoldBlock extends BlockDC implements IRapidCollectables {
 			l = tool.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE);
 			luck += l;
 		}
-		ret.add(new ItemStack(FoodInit.FOOD_LEAF_MOLD.get(), 1 + DCUtil.rand.nextInt(luck)));
+		ret.add(new ItemStack(getItem(), 1 + DCUtil.rand.nextInt(luck)));
 		return ret;
 	}
 
@@ -119,7 +125,7 @@ public class LeafMoldBlock extends BlockDC implements IRapidCollectables {
 			l = tool.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE);
 			luck += l;
 		}
-		ret.add(new ItemStack(FoodInit.FOOD_LEAF_MOLD.get(), 2 + DCUtil.rand.nextInt(luck)));
+		ret.add(new ItemStack(getItem(), 2 + DCUtil.rand.nextInt(luck)));
 		return ret;
 	}
 
@@ -132,7 +138,7 @@ public class LeafMoldBlock extends BlockDC implements IRapidCollectables {
 			l = tool.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE);
 			luck += l;
 		}
-		ItemStack ret = new ItemStack(FoodInit.FOOD_LEAF_MOLD.get(), 2 + DCUtil.rand.nextInt(luck));
+		ItemStack ret = new ItemStack(getItem(), 2 + DCUtil.rand.nextInt(luck));
 		if (player != null) {
 			drop = new ItemEntity(level, player.getX(), player.getY() + 0.15D, player.getZ(), ret);
 		} else {

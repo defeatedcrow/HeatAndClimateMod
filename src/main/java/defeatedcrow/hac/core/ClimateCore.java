@@ -58,6 +58,7 @@ import net.minecraftforge.common.data.DatapackBuiltinEntriesProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.event.entity.EntityAttributeModificationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.common.Mod;
@@ -120,6 +121,7 @@ public class ClimateCore {
 		CoreInit.RECIPE_SEREALIZER.register(bus);
 		CoreInit.MENU_TYPE.register(bus);
 		CoreInit.PARTICLE_TYPE.register(bus);
+		CoreInit.ATTRIBUTE.register(bus);
 
 		FeatureInit.FEATURES.register(bus);
 
@@ -130,6 +132,7 @@ public class ClimateCore {
 		bus.addListener(this::clientSetup);
 		bus.addListener(this::gatherData);
 		bus.addListener(this::attributeRegister);
+		bus.addListener(this::attributeModification);
 		bus.addListener(CreativeTabDC::fillTab);
 		bus.addListener(this::jsonSetup);
 
@@ -165,6 +168,13 @@ public class ClimateCore {
 	public void attributeRegister(EntityAttributeCreationEvent event) {
 		event.put(MagicInit.CROW_TURRET.get(), CrowTurretEntity.createAttributes().build());
 		event.put(MagicInit.PUPPY_BALL_ENTITY.get(), PuppyBallEntity.createAttributes().build());
+	}
+
+	public void attributeModification(EntityAttributeModificationEvent event) {
+		event.getTypes().forEach(type -> {
+			event.add(type, CoreInit.ATTRIBUTE_HEAT_RESISTANCE.get());
+			event.add(type, CoreInit.ATTRIBUTE_COLD_RESISTANCE.get());
+		});
 	}
 
 	private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder().add(Registries.DAMAGE_TYPE, DamageTypeInit::bootstrap);

@@ -242,6 +242,8 @@ public class CoreInit {
 	public static final RegistryObject<Item> DUST_TRONA = regItem("dust_trona", () -> new MaterialItemDC("dust_trona", TagDC.ItemTag.DUST_TRONA));
 	public static final RegistryObject<Item> DUST_BAKING_SODA = regItem("dust_baking_soda", () -> new MaterialItemDC("dust_baking_soda", TagDC.ItemTag.DUST_BAKING_SODA));
 	public static final RegistryObject<Item> DUST_BORAX = regItem("dust_borax", () -> new MaterialItemDC("dust_borax", TagDC.ItemTag.DUST_BORAX));
+	public static final RegistryObject<Item> DUST_PERLITE = regItem("dust_perlite", () -> new MaterialItemDC("dust_perlite", TagDC.ItemTag.PERLITE));
+	public static final RegistryObject<Item> DUST_EXCLAY = regItem("dust_exclay", () -> new MaterialItemDC("dust_exclay", TagDC.ItemTag.EXCLAY));
 
 	public static final RegistryObject<Item> CLOTH_RUBBER = regItem("cloth_rubber", () -> new MaterialItemDC("cloth_rubber", TagDC.ItemTag.CLOTH_RUBBER));
 
@@ -527,6 +529,8 @@ public class CoreInit {
 	// public static final RegistryObject<Block> STONE_LIME = regBlock("stone_lime", () -> new LayerStoneBlock("stone_lime"), TagDC.ItemTag.ORES_LIME);
 	public static final RegistryObject<Block> STONE_TRAVERTINE = regBlock("stone_travertine", () -> new LayerStoneBlock("stone_travertine"), TagDC.ItemTag.ORES_TRAVERTINE);
 	public static final RegistryObject<Block> STONE_NATRON = regBlock("stone_natron", () -> new LayerStoneBlock("stone_natron"), TagDC.ItemTag.ORES_NATRON);
+	public static final RegistryObject<Block> STONE_PERLITE = regBlock("stone_perlite", () -> new LayerStoneBlock("stone_perlite"), null);
+	public static final RegistryObject<Block> STONE_EXCLAY = regBlock("stone_exclay", () -> new LayerStoneBlock("stone_exclay"), null);
 
 	public static final RegistryObject<Block> ORE_WHITE = regBlock("ore_white", () -> new OreBlockGemDC(OREITEM_WHITE1, "ore_white").setSecondary(GEM_CRYSTAL), TagDC.ItemTag.ORES_WHITE);
 	public static final RegistryObject<Block> ORE_WHITE_DEEP = regBlock("ore_white_deep", () -> new OreBlockGemDC(OREITEM_WHITE2, "ore_white_deep").setSecondary(GEM_THUNDEREGG).setTier(2), TagDC.ItemTag.ORES_WHITE_DEEP);

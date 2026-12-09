@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "forge:dyes/light_gray"
+    },
+    {
+      "tag": "forge:sand"
+    },
+    {
+      "tag": "forge:sand"
+    },
+    {
+      "tag": "forge:sand"
+    },
+    {
+      "tag": "forge:sand"
+    },
+    {
+      "tag": "forge:dusts/construction_aggregate"
+    },
+    {
+      "tag": "forge:dusts/construction_aggregate"
+    },
+    {
+      "tag": "forge:dusts/construction_aggregate"
+    },
+    {
+      "tag": "forge:dusts/construction_aggregate"
+    }
+  ],
+  "result": {
+    "item": "minecraft:light_gray_concrete_powder"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "storage_unpack",
+  "ingredients": [
+    {
+      "item": "dcs_climate:main/stone_exclay"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "item": "dcs_climate:main/dust_exclay"
+  }
+}

@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "forge:ingredients/residues"
+            "tag": "forge:gardening_materials/residues"
           }
         ]
       },

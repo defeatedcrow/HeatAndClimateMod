@@ -111,6 +111,18 @@ public class BuildingRecipeProvider extends RecipeProvider {
 
 	private static void buildingRecipes(Consumer<FinishedRecipe> cons) {
 
+		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, CoreInit.STONE_PERLITE.get()).pattern("XX").pattern("XX").define('X', TagDC.ItemTag.PERLITE).unlockedBy("has_perlite", has(TagDC.ItemTag.PERLITE)).save(cons,
+		    "dcs_climate:core/dust_to_stone_perlite");
+
+		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, CoreInit.STONE_EXCLAY.get()).pattern("XX").pattern("XX").define('X', TagDC.ItemTag.EXCLAY).unlockedBy("has_exclay", has(TagDC.ItemTag.EXCLAY)).save(cons,
+		    "dcs_climate:core/dust_to_stone_exclay");
+
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, CoreInit.DUST_PERLITE.get(), 4).requires(CoreInit.STONE_PERLITE.get()).group("storage_unpack").unlockedBy("has_stone_perlite", has(CoreInit.STONE_PERLITE.get()))
+		    .save(cons, "dcs_climate:core/stone_to_dust_perlite");
+
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, CoreInit.DUST_EXCLAY.get(), 4).requires(CoreInit.STONE_EXCLAY.get()).group("storage_unpack").unlockedBy("has_stone_exclay", has(CoreInit.STONE_EXCLAY.get()))
+		    .save(cons, "dcs_climate:core/stone_to_dust_exclay");
+
 		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, BuildInit.PLATE_METAL.get(), 2).pattern("XYX").define('X', Tags.Items.INGOTS_IRON).define('Y', Items.IRON_BARS).unlockedBy("has_iron", has(Tags.Items.INGOTS_IRON))
 		    .save(cons, "dcs_climate:build/plate_metal_1");
 

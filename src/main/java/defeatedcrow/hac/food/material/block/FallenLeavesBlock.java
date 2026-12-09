@@ -37,7 +37,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.common.Tags;
 
 public class FallenLeavesBlock extends BlockDC implements IRapidCollectables {
 
@@ -71,7 +70,7 @@ public class FallenLeavesBlock extends BlockDC implements IRapidCollectables {
 
 	@Override
 	public ItemStack getMainDrop() {
-		return new ItemStack(FoodInit.FOOD_LEAF_MOLD.get());
+		return new ItemStack(FoodInit.FALLEN_LEAVES.get());
 	}
 
 	@Override
@@ -135,7 +134,7 @@ public class FallenLeavesBlock extends BlockDC implements IRapidCollectables {
 			l = tool.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE);
 			luck += l;
 		}
-		ret.add(new ItemStack(FoodInit.FOOD_LEAF_MOLD.get(), 2 + DCUtil.rand.nextInt(luck)));
+		ret.add(new ItemStack(FoodInit.FALLEN_LEAVES.get(), 2 + DCUtil.rand.nextInt(luck)));
 		return ret;
 	}
 
@@ -148,7 +147,7 @@ public class FallenLeavesBlock extends BlockDC implements IRapidCollectables {
 			l = tool.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE);
 			luck += l;
 		}
-		ItemStack ret = new ItemStack(FoodInit.FOOD_LEAF_MOLD.get(), 2 + DCUtil.rand.nextInt(luck));
+		ItemStack ret = new ItemStack(FoodInit.FALLEN_LEAVES.get(), 2 + DCUtil.rand.nextInt(luck));
 		if (player != null) {
 			drop = new ItemEntity(level, player.getX(), player.getY() + 0.15D, player.getZ(), ret);
 		} else {

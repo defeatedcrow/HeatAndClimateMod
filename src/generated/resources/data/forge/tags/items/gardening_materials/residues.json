@@ -1,0 +1,15 @@
+{
+  "values": [
+    "#forge:dusts/plant",
+    "#forge:gardening_materials/press_cake",
+    "#forge:gardening_materials/defatted_soy",
+    "#forge:dusts/wood",
+    "#forge:gardening_materials/bran",
+    "#forge:gardening_materials/germ",
+    "#forge:gardening_materials/bagasse",
+    "#forge:animal_feeds/hay",
+    "#forge:animal_feeds/straw",
+    "#forge:fallen_leaves",
+    "#minecraft:leaves"
+  ]
+}

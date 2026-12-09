@@ -11,10 +11,12 @@ import defeatedcrow.hac.core.tag.TagDC;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 
 public class MaterialRecipes {
 
@@ -146,6 +148,26 @@ public class MaterialRecipes {
 	public static final GemBlock[] GEMBLOCK_VARIANT = { B_CHALCEDONY, B_HELIODOR, B_TOPAZ, B_FLUORITE, B_LARIMAR, B_AQUAMARINE, B_JET, B_IOLITE, B_SAKURA, B_OPAL, B_DRAGONSEYE, B_DESERT_ROSE, B_ROSINCA, B_SPINEL, B_SERPENTINE, B_AMAZONITE,
 	    B_JADEITE, B_CRYSTAL, B_THUNDEREGG, B_CATSEYE, B_CELESTITE, B_SAPPHIRE, B_VIVIANITE, B_FANG, B_KUNZITE, B_JASPER, B_ALMANDINE, B_RUBY, B_MALACHITE, B_OLIVINE, B_DEMANTOID };
 
+	public static final Concrete CONCRETE_BLACK = new Concrete(DyeColor.BLACK, () -> Blocks.BLACK_CONCRETE_POWDER.asItem());
+	public static final Concrete CONCRETE_BLUE = new Concrete(DyeColor.BLUE, () -> Blocks.BLUE_CONCRETE_POWDER.asItem());
+	public static final Concrete CONCRETE_BROWN = new Concrete(DyeColor.BROWN, () -> Blocks.BROWN_CONCRETE_POWDER.asItem());
+	public static final Concrete CONCRETE_CYAN = new Concrete(DyeColor.CYAN, () -> Blocks.CYAN_CONCRETE_POWDER.asItem());
+	public static final Concrete CONCRETE_GRAY = new Concrete(DyeColor.GRAY, () -> Blocks.GRAY_CONCRETE_POWDER.asItem());
+	public static final Concrete CONCRETE_GREEN = new Concrete(DyeColor.GREEN, () -> Blocks.GREEN_CONCRETE_POWDER.asItem());
+	public static final Concrete CONCRETE_LIGHT_BLUE = new Concrete(DyeColor.LIGHT_BLUE, () -> Blocks.LIGHT_BLUE_CONCRETE_POWDER.asItem());
+	public static final Concrete CONCRETE_LIGHT_GRAY = new Concrete(DyeColor.LIGHT_GRAY, () -> Blocks.LIGHT_GRAY_CONCRETE_POWDER.asItem());
+	public static final Concrete CONCRETE_LIME = new Concrete(DyeColor.LIME, () -> Blocks.LIME_CONCRETE_POWDER.asItem());
+	public static final Concrete CONCRETE_MAGENTA = new Concrete(DyeColor.MAGENTA, () -> Blocks.MAGENTA_CONCRETE_POWDER.asItem());
+	public static final Concrete CONCRETE_ORANGE = new Concrete(DyeColor.ORANGE, () -> Blocks.ORANGE_CONCRETE_POWDER.asItem());
+	public static final Concrete CONCRETE_PINK = new Concrete(DyeColor.PINK, () -> Blocks.PINK_CONCRETE_POWDER.asItem());
+	public static final Concrete CONCRETE_PURPLE = new Concrete(DyeColor.PURPLE, () -> Blocks.PURPLE_CONCRETE_POWDER.asItem());
+	public static final Concrete CONCRETE_RED = new Concrete(DyeColor.RED, () -> Blocks.RED_CONCRETE_POWDER.asItem());
+	public static final Concrete CONCRETE_WHITE = new Concrete(DyeColor.WHITE, () -> Blocks.WHITE_CONCRETE_POWDER.asItem());
+	public static final Concrete CONCRETE_YELLOW = new Concrete(DyeColor.YELLOW, () -> Blocks.YELLOW_CONCRETE_POWDER.asItem());
+
+	public static final Concrete[] CONCRETE_VARIANT = { CONCRETE_BLACK, CONCRETE_BLUE, CONCRETE_BROWN, CONCRETE_CYAN, CONCRETE_GRAY, CONCRETE_GREEN, CONCRETE_LIGHT_BLUE, CONCRETE_LIGHT_GRAY, CONCRETE_LIME, CONCRETE_MAGENTA, CONCRETE_ORANGE,
+	    CONCRETE_PINK, CONCRETE_PURPLE, CONCRETE_RED, CONCRETE_WHITE, CONCRETE_YELLOW };
+
 	public record Color(String name, MagicColor color, Supplier<Block> block, Supplier<Block> blockDeep, Supplier<Item> gemPri, Supplier<Item> gemSec, Supplier<Item> gemTert, Supplier<Item> orePri, Supplier<Item> oreSec,
 	    Supplier<Item> oreTert, Supplier<Item> dustPri, Supplier<Item> dustSec, Supplier<Item> dustTert) {
 
@@ -175,4 +197,6 @@ public class MaterialRecipes {
 		}
 		return Optional.empty();
 	}
+
+	public record Concrete(DyeColor color, Supplier<Item> concrete) {}
 }

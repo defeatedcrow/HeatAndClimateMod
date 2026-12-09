@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "crusher_mortar",
+  "ingredients": [
+    {
+      "tag": "minecraft:terracotta"
+    },
+    {
+      "item": "dcs_climate:main/agate_mortar"
+    }
+  ],
+  "result": {
+    "item": "dcs_climate:main/dust_exclay"
+  }
+}

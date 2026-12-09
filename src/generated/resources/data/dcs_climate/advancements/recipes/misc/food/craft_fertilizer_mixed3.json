@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "forge:ingredients/leaf_mold"
+            "tag": "forge:gardening_materials/leaf_mold"
           }
         ]
       },
