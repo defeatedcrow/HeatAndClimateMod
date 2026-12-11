@@ -146,9 +146,8 @@ public abstract class ClimateCropBaseBlock extends BushBlock implements IClimate
 							BlockState failure = getFailureState(state);
 							level.setBlock(pos, failure, 2);
 							return;
-						} else {
-							fertile.updateContinuous(state);
 						}
+
 					}
 				}
 			}
@@ -440,6 +439,14 @@ public abstract class ClimateCropBaseBlock extends BushBlock implements IClimate
 		boolean temp = this.getSuitableTemp(cropTier).contains(climate.getHeat());
 		boolean hum = this.getSuitableHum(cropTier).contains(climate.getHumidity());
 		boolean air = this.getSuitableAir(cropTier).contains(climate.getAirflow());
+		if (!temp) {
+			BlockState soil = world.getBlockState(pos.below());
+			if (soil.getBlock() == this) {
+				soil = world.getBlockState(pos.below(2));
+			}
+			boolean multi = DCState.getInt(soil, DCState.MULCH) > 0;
+			temp = this.getSuitableTemp(cropTier).contains(climate.getHeat().addTier(-1)) || this.getSuitableTemp(cropTier).contains(climate.getHeat().addTier(1));
+		}
 		return temp && hum && air;
 	}
 
@@ -659,7 +666,7 @@ public abstract class ClimateCropBaseBlock extends BushBlock implements IClimate
 				return -1;
 		} else if (fertile > 2 && world.getRandom().nextInt(3) == 0) {
 			return 2;
-		} else if (fertile > 0 && world.getRandom().nextInt(6 - fertile) == 0) {
+		} else if (fertile > 0 && world.getRandom().nextInt(11 - fertile) == 0) {
 			return 1;
 		}
 		return 0;

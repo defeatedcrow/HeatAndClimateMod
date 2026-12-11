@@ -291,9 +291,17 @@
    Fertilized farmland does not crumble even when dry.
 
   ・施肥された耕地にWILD作物を植えると、レア度の高い作物に変化します。
-  　施肥の回数が多いと、レアな作物の出現率が少し上昇します。
+   施肥の回数が多いと、レアな作物の出現率が少し上昇します。
    Planting WILD crops on fertilized farmland will transform them into rarer crops.
    The more often you fertilize, the more rare crops appear.
+   
+  ・耕地に与えた肥料は、1年経過するごとに減少します。
+   The fertilizer applied to farmland decreases with each passing year.
+  
+  ・耕地にマルチングを与えると、マルチングされた状態になります。
+   Fertilized farmland can be mulched.
+   マルチングされた状態では、作物の耐寒性・耐暑性が向上します。
+   Mulched farmland enhances the cold and heat tolerance of crops.
    
  ● 栽培プランター / Gardening Pot
  
@@ -910,6 +918,9 @@
  add: 犬玉
  add: パーライト、ハイドロボール
  add: バーク堆肥
+ change: 施肥された耕地は1年経過ごとに肥料値が減るようになった。
+ change: 施肥された耕地の肥料値の上限を変更。
+ change: 施肥された耕地にマルチングを敷き、作物の耐寒性・耐暑性を改善できるようになった。
  change: 魔法の矢のレシピを変更。
  change: 赤の矢の威力を少し上げた。
  change: 魔法の燭台のモデルを改良。

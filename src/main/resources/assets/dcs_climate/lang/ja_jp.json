@@ -107,6 +107,8 @@
   "item.dcs_climate.main.dust_ash":"草木灰",
   "item.dcs_climate.main.dust_wood":"木くず",
   "item.dcs_climate.main.dust_plant":"植物くず",
+  "item.dcs_climate.main.dust_perlite":"パーライト",
+  "item.dcs_climate.main.dust_exclay":"ハイドロボール",
 
   "item.dcs_climate.main.cloth_rubber":"ゴムシート",
   "item.dcs_climate.main.adobe_brick_item":"日干しレンガ",
@@ -642,6 +644,7 @@
   "item.dcs_climate.food.dust_germ":"胚芽",
   "item.dcs_climate.food.dust_bagasse":"バガス",
   "item.dcs_climate.food.dust_leaf_mold":"腐葉土",
+  "item.dcs_climate.food.dust_bark_mold":"バーク堆肥",
   "item.dcs_climate.food.animalfeed_hay":"干し草",
   "item.dcs_climate.food.animalfeed_straw":"ワラ",
   "item.dcs_climate.food.animalfeed_compound":"配合飼料",
@@ -1326,6 +1329,8 @@
   "block.dcs_climate.main.stone_sulfur":"硫黄",
   "block.dcs_climate.main.stone_travertine":"湯の花",
   "block.dcs_climate.main.stone_natron":"ナトロン",
+  "block.dcs_climate.main.stone_perlite":"パーライトブロック",
+  "block.dcs_climate.main.stone_exclay":"ハイドロボールブロック",
 
   "block.dcs_climate.main.ore_chalcedony":"玉髄鉱石",
   "block.dcs_climate.main.ore_heliodor":"ヘリオドール鉱石",
@@ -1685,6 +1690,8 @@
   "block.dcs_climate.container.container_fallen_leaves":"圧縮した落ち葉ブロック",
   "block.dcs_climate.container.container_plant_wastes":"圧縮した野菜くず",
   "block.dcs_climate.container.container_leaf_mold":"腐葉土ブロック",
+  "block.dcs_climate.container.container_bark_mold":"バーク堆肥ブロック",
+  "block.dcs_climate.container.container_bark":"樹皮ブロック",
 
   "block.dcs_climate.container.container_beeswax":"蜜蝋ブロック",
   "block.dcs_climate.container.container_treewax":"木蝋ブロック",
@@ -2435,6 +2442,7 @@
   "dcs.tip.device.sorter.type.exact":"アイテムとNBTが一致する場合に通過できます。",
 
   "dcs.tip.fertile.fertile":"施肥することで作物の成長を促進します。",
+  "dcs.tip.fertile.mulch":"マルチングにより、作物の耐暑性・耐寒性を改善できます。",
   "dcs.tip.fertile.mutation.on":"WILD作物の変異:あり",
   "dcs.tip.fertile.mutation.off":"WILD作物の変異:なし",
   "dcs.tip.feeder.desc":"家畜の餌を入れると、家畜のHPを回復させ、繁殖を促進します。",
@@ -2917,6 +2925,7 @@
   "dcs.tip.waila.fertile_block":"施肥: ",
   "dcs.tip.waila.fertile_block.continuous":"連作中: %s",
   "dcs.tip.waila.fertile_block.year":"連作 %d 年目",
+  "dcs.tip.waila.mulched_block":"マルチングあり",
   "dcs.tip.waila.smelting_suitable":"気候精錬の条件を満たしています",
   "dcs.tip.waila.smelting_tick_scheduled":"ブロック更新予定あり",
   "dcs.tip.waila.smelting_tick_not_scheduled":"ブロック更新なし",

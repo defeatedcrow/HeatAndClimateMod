@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-10T00:24:58.2139798	Tags for minecraft:item mod id dcs_climate
+// 1.20.1	2026-12-11T00:37:34.2318405	Tags for minecraft:item mod id dcs_climate
 e02a4b0578cf2d6a6a5ca863a3119bd75f571254 data/dcs_climate/tags/items/andons.json
 05c427bae6c42fa3468413da8a796681e5a20abb data/dcs_climate/tags/items/battery_items.json
 d9d9545ada1b1449caa06b5c42f5cbb41da38cfb data/dcs_climate/tags/items/battery_items/middle.json
@@ -457,16 +457,16 @@ f41da129358fb1744bac124c3f2d3f1f382be0b6 data/forge/tags/items/foods/cooked_pota
 6bda0b31e05f29de3a64aa7e96b54a6131c162cb data/forge/tags/items/foods/dough.json
 6430e7f3f25f7f3c9e6b2a594c30c863c1abc31e data/forge/tags/items/foods/drinks.json
 1c36e857735a1d0e40bb810ef705900fc0fca276 data/forge/tags/items/foods/liquor.json
-f43c1c9e065b4705b8d518570d0101b61f589307 data/forge/tags/items/gardening_materials.json
+8cdabc09d19818ee2ecff1b9efe46946b99dcf39 data/forge/tags/items/gardening_materials.json
 d952ef1b1fe160e61738f8b06d0dbd20ef27af4d data/forge/tags/items/gardening_materials/bagasse.json
-c940087712a6469e9e6aaa1f568eb0461b5b46f6 data/forge/tags/items/gardening_materials/bark_mold.json
+c940087712a6469e9e6aaa1f568eb0461b5b46f6 data/forge/tags/items/gardening_materials/bark_compost.json
 09375b55002fa7f1a307405ca3d8d46df8adc7b1 data/forge/tags/items/gardening_materials/bran.json
 a7e1f7e931e7d5fae01393bc4d1223f796ad7219 data/forge/tags/items/gardening_materials/defatted_soy.json
 9e97530fe000f9d1051b540640ec646633c5b291 data/forge/tags/items/gardening_materials/exclay.json
 3617483a5861a3ac43c8b29e77ca8c6423d16a7b data/forge/tags/items/gardening_materials/fish_powder.json
 81be48a76fef4b55b45ca2ce6eeddf85fdba036f data/forge/tags/items/gardening_materials/germ.json
 d8687a64488603dac471c7ea7b9d91784220351e data/forge/tags/items/gardening_materials/leaf_mold.json
-f25e9a59d489dff42aae4bd24fd794caffe73626 data/forge/tags/items/gardening_materials/mulch.json
+600b19204116074b89e0594b794e0095e0992de6 data/forge/tags/items/gardening_materials/mulch.json
 8674aaf5eb79eff9ef280c7d1afe37bfe80649c0 data/forge/tags/items/gardening_materials/perlite.json
 9afbab06872a024c1cd196b38abd36fdbf44b400 data/forge/tags/items/gardening_materials/press_cake.json
 2b356b3b5f687df6d82971cd598e912c52e3e5cc data/forge/tags/items/gardening_materials/residues.json

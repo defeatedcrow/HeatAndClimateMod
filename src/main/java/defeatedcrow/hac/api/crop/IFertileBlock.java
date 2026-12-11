@@ -8,6 +8,14 @@ public interface IFertileBlock {
 
 	public int getFertile(BlockGetter level, BlockPos pos, BlockState state);
 
+	default int getMulch(BlockGetter level, BlockPos pos, BlockState state) {
+		return 0;
+	}
+
 	public BlockState fertileTargetSoil(int fertile, BlockState state);
+
+	default BlockState mulchTargetSoil(int multi, BlockState state) {
+		return state;
+	}
 
 }

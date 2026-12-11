@@ -7,10 +7,26 @@
     },
     {
       "apply": {
+        "model": "dcs_climate:block/food/fertile_planter_gem_mid_mulch"
+      },
+      "when": {
+        "OR": [
+          {
+            "mulch": 1
+          },
+          {
+            "mulch": 2
+          }
+        ]
+      }
+    },
+    {
+      "apply": {
         "model": "dcs_climate:block/food/fertile_planter_gem_mid_0"
       },
       "when": {
-        "fertile": 0
+        "fertile": 0,
+        "mulch": 0
       }
     },
     {
@@ -18,7 +34,24 @@
         "model": "dcs_climate:block/food/fertile_planter_gem_mid_1"
       },
       "when": {
-        "fertile": 1
+        "OR": [
+          {
+            "fertile": 1,
+            "mulch": 0
+          },
+          {
+            "fertile": 2,
+            "mulch": 0
+          },
+          {
+            "fertile": 3,
+            "mulch": 0
+          },
+          {
+            "fertile": 4,
+            "mulch": 0
+          }
+        ]
       }
     },
     {
@@ -26,7 +59,24 @@
         "model": "dcs_climate:block/food/fertile_planter_gem_mid_2"
       },
       "when": {
-        "fertile": 2
+        "OR": [
+          {
+            "fertile": 5,
+            "mulch": 0
+          },
+          {
+            "fertile": 6,
+            "mulch": 0
+          },
+          {
+            "fertile": 7,
+            "mulch": 0
+          },
+          {
+            "fertile": 8,
+            "mulch": 0
+          }
+        ]
       }
     },
     {
@@ -34,7 +84,8 @@
         "model": "dcs_climate:block/food/fertile_planter_gem_mid_3"
       },
       "when": {
-        "fertile": 3
+        "fertile": 9,
+        "mulch": 0
       }
     },
     {

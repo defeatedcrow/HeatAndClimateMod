@@ -107,6 +107,8 @@
   "item.dcs_climate.main.dust_ash":"Ash",
   "item.dcs_climate.main.dust_wood":"Wooden Dust",
   "item.dcs_climate.main.dust_plant":"Plant Dust",
+  "item.dcs_climate.main.dust_perlite":"Perlite",
+  "item.dcs_climate.main.dust_exclay":"Exclay",
 
   "item.dcs_climate.main.cloth_rubber":"Rubber Sheet",
   "item.dcs_climate.main.adobe_brick_item":"Adobe Brick Item",
@@ -643,6 +645,7 @@
   "item.dcs_climate.food.dust_germ":"Germ",
   "item.dcs_climate.food.dust_bagasse":"Bagasse",
   "item.dcs_climate.food.dust_leaf_mold":"Leaf Mold",
+  "item.dcs_climate.food.dust_bark_mold":"Bark Compost",
 
   "item.dcs_climate.food.animalfeed_hay":"Hay",
   "item.dcs_climate.food.animalfeed_straw":"Straw",
@@ -1324,6 +1327,8 @@
   "block.dcs_climate.main.stone_sulfur":"Sulfur Block",
   "block.dcs_climate.main.stone_travertine":"Travertine",
   "block.dcs_climate.main.stone_natron":"Natron",
+  "block.dcs_climate.main.stone_perlite":"Perlite Block",
+  "block.dcs_climate.main.stone_exclay":"Exclay Block",
 
   "block.dcs_climate.main.ore_chalcedony":"Chalcedony Ore",
   "block.dcs_climate.main.ore_heliodor":"Heliodor Ore",
@@ -1684,6 +1689,8 @@
   "block.dcs_climate.container.container_fallen_leaves":"Compressed Fallen Leaves",
   "block.dcs_climate.container.container_plant_wastes":"Compressed Vegetal Residues",
   "block.dcs_climate.container.container_leaf_mold":"Leaf Mold Block",
+  "block.dcs_climate.container.container_bark_mold":"Bark Compost Block",
+  "block.dcs_climate.container.container_bark":"Bark Block",
   "block.dcs_climate.container.container_beeswax":"Beeswax Block",
   "block.dcs_climate.container.container_treewax":"Treewax Block",
 
@@ -2439,6 +2446,7 @@
   "dcs.tip.hopper.filter.desc":"Items in the filter slot will be transported horizontally, and others will be transported vertically.",
   "dcs.tip.hopper.exp":"Collect experience orbs. When the gauge is full, it will generate solid exp orbs.",
   "dcs.tip.fertile.fertile":"You can fertilize this block to promoting crop growth.",
+  "dcs.tip.fertile.mulch":"Mulching improves the heat and cold tolerance of crops.",
   "dcs.tip.fertile.mutation.on":"Crop Mutations: Enabled",
   "dcs.tip.fertile.mutation.off":"Crop Mutations: Disabled",
   "dcs.tip.feeder.desc":"When there is forages inside, it restores animals HP and promotes breeding.",
@@ -2915,6 +2923,7 @@
   "dcs.tip.waila.fertile_block":"Fertilizer: ",
   "dcs.tip.waila.fertile_block.continuous":"Continuous cropping: %s",
   "dcs.tip.waila.fertile_block.year":"Continuing %d Year",
+  "dcs.tip.waila.mulched_block":"Mulched",
   "dcs.tip.waila.smelting_suitable":"The climate meets the smelting conditions.",
   "dcs.tip.waila.smelting_tick_scheduled":"A block update is scheduled.",
   "dcs.tip.waila.smelting_tick_not_scheduled":"No block updates.",

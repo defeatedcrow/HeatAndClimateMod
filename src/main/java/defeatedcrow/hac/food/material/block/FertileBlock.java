@@ -49,15 +49,11 @@ public class FertileBlock extends FarmBlock implements EntityBlock, IFertileBloc
 
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 	public static final IntegerProperty FERTILE = DCState.FERTILE;
+	public static final IntegerProperty MULCH = DCState.MULCH;
 
 	public FertileBlock() {
-		super(BlockBehaviour.Properties.of().mapColor(MapColor.DIRT)
-		    .randomTicks()
-		    .strength(1.0F, 1.0F)
-		    .noOcclusion());
-		this.registerDefaultState(this.stateDefinition.any()
-		    .setValue(MOISTURE, 0)
-		    .setValue(FERTILE, 0));
+		super(BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).randomTicks().strength(1.0F, 1.0F).noOcclusion());
+		this.registerDefaultState(this.stateDefinition.any().setValue(MOISTURE, 0).setValue(MULCH, 0).setValue(FERTILE, 0));
 	}
 
 	@Override
@@ -66,10 +62,6 @@ public class FertileBlock extends FarmBlock implements EntityBlock, IFertileBloc
 		if (DCState.getBool(state, WATERLOGGED)) {
 			water = 7;
 			level.setBlockAndUpdate(pos, state.setValue(MOISTURE, water));
-		}
-		if (DCState.getInt(state, FERTILE) <= 0) {
-			level.setBlockAndUpdate(pos, Blocks.FARMLAND.defaultBlockState()
-			    .setValue(MOISTURE, water));
 		}
 		super.tick(state, level, pos, random);
 	}
@@ -85,6 +77,10 @@ public class FertileBlock extends FarmBlock implements EntityBlock, IFertileBloc
 		} else if (i < 7) {
 			level.setBlock(pos, state.setValue(MOISTURE, 7), 2);
 		}
+		BlockEntity soilTile = level.getBlockEntity(pos);
+		if (soilTile instanceof FertileBlockTile fertile) {
+			fertile.updateContinuous(state);
+		}
 	}
 
 	private static boolean isNearWater(ServerLevel level, BlockPos pos) {
@@ -95,16 +91,14 @@ public class FertileBlock extends FarmBlock implements EntityBlock, IFertileBloc
 			}
 		}
 		ClimateSupplier supplier = new ClimateSupplier(level, pos);
-		if (DCHumidity.wet()
-		    .contains(supplier.get()
-		        .getHumidity())) {
+		if (DCHumidity.wet().contains(supplier.get().getHumidity())) {
 			return true;
 		}
 
 		return net.minecraftforge.common.FarmlandWaterManager.hasBlockWaterTicket(level, pos);
 	}
 
-	/* return 1 ~ 4 */
+	/* return 1 ~ 10 */
 	public static int getFertile(Level world, BlockPos pos, BlockState state) {
 		int ret = 0;
 		if (state.getBlock() instanceof IFertileBlock) {
@@ -113,19 +107,26 @@ public class FertileBlock extends FarmBlock implements EntityBlock, IFertileBloc
 		return ret;
 	}
 
+	public static boolean isMulched(Level world, BlockPos pos, BlockState state) {
+		int ret = 0;
+		if (state.getBlock() instanceof IFertileBlock) {
+			return ((IFertileBlock) state.getBlock()).getMulch(world, pos, state) > 0;
+		}
+		return false;
+	}
+
 	public static BlockState fertileSoil(int i, BlockState state) {
 		if (state.getBlock() instanceof IFertileBlock) {
 			return ((IFertileBlock) state.getBlock()).fertileTargetSoil(i, state);
 		} else if (state.is(TagDC.BlockTag.FARMLAND) || state.is(BlockTags.DIRT)) {
-			return ((IFertileBlock) FoodInit.FERTILE.get()).fertileTargetSoil(i, FoodInit.FERTILE.get()
-			    .defaultBlockState());
+			return ((IFertileBlock) FoodInit.FERTILE.get()).fertileTargetSoil(i, FoodInit.FERTILE.get().defaultBlockState());
 		}
 		return state;
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> def) {
-		def.add(MOISTURE, FERTILE);
+		def.add(MOISTURE, MULCH, FERTILE);
 	}
 
 	@Override
@@ -134,10 +135,20 @@ public class FertileBlock extends FarmBlock implements EntityBlock, IFertileBloc
 	}
 
 	@Override
+	public int getMulch(BlockGetter level, BlockPos pos, BlockState state) {
+		return DCState.getInt(state, MULCH);
+	}
+
+	@Override
 	public BlockState fertileTargetSoil(int fertile, BlockState state) {
-		int f = Mth.clamp(fertile, 0, 3);
-		return state.setValue(FERTILE, f)
-		    .setValue(MOISTURE, 7);
+		int f = Mth.clamp(fertile, 0, 9);
+		return state.setValue(FERTILE, f);
+	}
+
+	@Override
+	public BlockState mulchTargetSoil(int mulch, BlockState state) {
+		int f = Mth.clamp(mulch, 0, 2);
+		return state.setValue(MULCH, f);
 	}
 
 	@Override
@@ -194,10 +205,11 @@ public class FertileBlock extends FarmBlock implements EntityBlock, IFertileBloc
 	@Override
 	public void appendHoverText(ItemStack stack, @Nullable BlockGetter level, List<Component> list, TooltipFlag flag) {
 		MutableComponent tex1 = Component.translatable("dcs.tip.fertile.fertile");
-		MutableComponent tex2 = Component.translatable("dcs.tip.fertile.mutation.on")
-		    .withStyle(ChatFormatting.GREEN);
+		MutableComponent tex3 = Component.translatable("dcs.tip.fertile.mulch");
+		MutableComponent tex2 = Component.translatable("dcs.tip.fertile.mutation.on").withStyle(ChatFormatting.GREEN);
 		if (ClimateCore.proxy.keyShiftPushed()) {
 			list.add(tex1);
+			list.add(tex3);
 			list.add(tex2);
 		} else {
 			list.add(Component.translatable("dcs.tip.shift"));

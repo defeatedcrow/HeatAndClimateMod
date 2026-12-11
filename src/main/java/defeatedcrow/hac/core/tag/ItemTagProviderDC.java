@@ -412,7 +412,7 @@ public class ItemTagProviderDC extends ItemTagsProvider {
 		tag(TagDC.ItemTag.RESIDUES).addTags(TagDC.ItemTag.DUST_PLANT, TagDC.ItemTag.PRESS_CAKE, TagDC.ItemTag.DEFATTED_SOY, TagDC.ItemTag.DUST_WOOD, TagDC.ItemTag.BRAN, TagDC.ItemTag.GERM, TagDC.ItemTag.BAGASSE, TagDC.ItemTag.FEED_HAY,
 		    TagDC.ItemTag.FEED_STRAW, TagDC.ItemTag.FALLEN_LEAVES, ItemTags.LEAVES);
 
-		tag(TagDC.ItemTag.MULCH).addTags(TagDC.ItemTag.FEED_HAY, TagDC.ItemTag.FEED_STRAW, TagDC.ItemTag.DUST_WOOD, TagDC.ItemTag.FIBER_WOOD, TagDC.ItemTag.FIBER_PLANT);
+		tag(TagDC.ItemTag.MULCH).addTags(TagDC.ItemTag.BARK_COMPOST, TagDC.ItemTag.FEED_HAY, TagDC.ItemTag.FEED_STRAW, TagDC.ItemTag.BAGASSE, TagDC.ItemTag.FALLEN_LEAVES);
 
 		tag(TagDC.ItemTag.FEEDS).addTags(TagDC.ItemTag.FEED_COMPOUND, TagDC.ItemTag.FEED_HAY, TagDC.ItemTag.FEED_STRAW, TagDC.ItemTag.FEED_SILAGE);
 

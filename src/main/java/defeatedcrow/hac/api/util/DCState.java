@@ -44,7 +44,8 @@ public class DCState {
 	public static final BooleanProperty WILD = BooleanProperty.create("wild");
 	public static final IntegerProperty DIST = IntegerProperty.create("dist", 0, 7);
 
-	public static final IntegerProperty FERTILE = IntegerProperty.create("fertile", 0, 3);
+	public static final IntegerProperty FERTILE = IntegerProperty.create("fertile", 0, 9);
+	public static final IntegerProperty MULCH = IntegerProperty.create("mulch", 0, 2);
 
 	public static BooleanProperty EMPTY = BooleanProperty.create("none");
 
@@ -85,8 +86,7 @@ public class DCState {
 	}
 
 	public static BlockState setInt(BlockState state, IntegerProperty prop, int i) {
-		if (state != null && state.hasProperty(prop) && prop.getPossibleValues()
-		    .contains(Integer.valueOf(i))) {
+		if (state != null && state.hasProperty(prop) && prop.getPossibleValues().contains(Integer.valueOf(i))) {
 			return state.setValue(prop, i);
 		} else {
 			return state;
@@ -94,8 +94,7 @@ public class DCState {
 	}
 
 	public static BlockState setBool(BlockState state, BooleanProperty prop, boolean i) {
-		if (state != null && state.hasProperty(prop) && prop.getPossibleValues()
-		    .contains(Boolean.valueOf(i))) {
+		if (state != null && state.hasProperty(prop) && prop.getPossibleValues().contains(Boolean.valueOf(i))) {
 			return state.setValue(prop, i);
 		} else {
 			return state;
@@ -103,8 +102,7 @@ public class DCState {
 	}
 
 	public static BlockState setFace(BlockState state, DirectionProperty prop, Direction i) {
-		if (state != null && state.hasProperty(prop) && prop.getPossibleValues()
-		    .contains(i)) {
+		if (state != null && state.hasProperty(prop) && prop.getPossibleValues().contains(i)) {
 			return state.setValue(prop, i);
 		} else {
 			return state;

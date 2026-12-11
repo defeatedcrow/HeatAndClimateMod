@@ -878,11 +878,11 @@ public class TagDC {
 		public static final TagKey<Item> DEFATTED_SOY = itemTag("gardening_materials/defatted_soy");
 		public static final TagKey<Item> PRESS_CAKE = itemTag("gardening_materials/press_cake");
 		public static final TagKey<Item> LEAF_MOLD = itemTag("gardening_materials/leaf_mold");
+		public static final TagKey<Item> BARK_COMPOST = itemTag("gardening_materials/bark_compost");
 		public static final TagKey<Item> BRAN = itemTag("gardening_materials/bran");
 		public static final TagKey<Item> GERM = itemTag("gardening_materials/germ");
 		public static final TagKey<Item> BAGASSE = itemTag("gardening_materials/bagasse");
 		public static final TagKey<Item> RESIDUES = itemTag("gardening_materials/residues");
-		public static final TagKey<Item> BARK_MOLD = itemTag("gardening_materials/bark_mold");
 		public static final TagKey<Item> PERLITE = itemTag("gardening_materials/perlite");
 		public static final TagKey<Item> EXCLAY = itemTag("gardening_materials/exclay");
 		public static final TagKey<Item> MULCH = itemTag("gardening_materials/mulch");

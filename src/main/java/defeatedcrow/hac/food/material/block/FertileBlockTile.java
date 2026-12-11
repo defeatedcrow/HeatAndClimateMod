@@ -2,6 +2,7 @@ package defeatedcrow.hac.food.material.block;
 
 import defeatedcrow.hac.api.crop.CropType;
 import defeatedcrow.hac.api.crop.IClimateCrop;
+import defeatedcrow.hac.api.util.DCState;
 import defeatedcrow.hac.api.util.TagKeyDC;
 import defeatedcrow.hac.core.climate.DCTimeHelper;
 import defeatedcrow.hac.food.material.FoodInit;
@@ -51,28 +52,38 @@ public class FertileBlockTile extends BlockEntity {
 
 	public void updateContinuous(BlockState state) {
 		if (state.getBlock() instanceof IClimateCrop crop) {
-			if (getCurrentPlant() == crop.getFamily()) {
-				int year = DCTimeHelper.getYear(getLevel());
-				if (year != lastYear) {
-					lastYear = year;
+			int year = DCTimeHelper.getYear(getLevel());
+			if (year > lastYear) {
+				lastYear = year;
+				updateSoil();
+				if (getCurrentPlant() == crop.getFamily()) {
 					continuousYear++;
-				}
-			} else {
-				if (continuousYear-- <= 0) {
+				} else {
 					continuousYear = 0;
 					currentPlant = crop.getFamily();
 				}
 			}
 		} else {
-			if (continuousYear-- <= 0) {
-				resetContinuous();
-			}
+			resetContinuous();
 		}
 	}
 
 	public void resetContinuous() {
 		currentPlant = CropType.TRADING;
 		continuousYear = 0;
+	}
+
+	protected void updateSoil() {
+		BlockState state = this.getBlockState();
+		int fertile = DCState.getInt(state, DCState.FERTILE);
+		if (fertile > 0) {
+			fertile--;
+		}
+		int mulch = DCState.getInt(state, DCState.MULCH);
+		if (mulch > 0) {
+			mulch--;
+		}
+		getLevel().setBlock(getBlockPos(), state.setValue(DCState.FERTILE, fertile).setValue(DCState.MULCH, mulch), 3);
 	}
 
 	@Override

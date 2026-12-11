@@ -19,7 +19,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -42,14 +41,8 @@ public class FertilePlanterBlock extends FertileBlock {
 	private final boolean mutable;
 
 	public FertilePlanterBlock(boolean b) {
-		super();
-		this.registerDefaultState(this.stateDefinition.any()
-				.setValue(MOISTURE, Integer.valueOf(7))
-				.setValue(FERTILE, Integer.valueOf(0))
-				.setValue(DCState.NORTH, false)
-				.setValue(DCState.SOUTH, false)
-				.setValue(DCState.EAST, false)
-				.setValue(DCState.WEST, false));
+		this.registerDefaultState(
+		    this.stateDefinition.any().setValue(MOISTURE, 7).setValue(FERTILE, 0).setValue(MULCH, 0).setValue(DCState.NORTH, false).setValue(DCState.SOUTH, false).setValue(DCState.EAST, false).setValue(DCState.WEST, false));
 		mutable = b;
 	}
 
@@ -76,7 +69,7 @@ public class FertilePlanterBlock extends FertileBlock {
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> def) {
-		def.add(MOISTURE, FERTILE, DCState.NORTH, DCState.SOUTH, DCState.EAST, DCState.WEST);
+		def.add(MOISTURE, MULCH, FERTILE, DCState.NORTH, DCState.SOUTH, DCState.EAST, DCState.WEST);
 	}
 
 	@Override
@@ -91,11 +84,8 @@ public class FertilePlanterBlock extends FertileBlock {
 		BlockState s2 = level.getBlockState(p2);
 		BlockState s3 = level.getBlockState(p3);
 		BlockState s4 = level.getBlockState(p4);
-		return super.getStateForPlacement(cont)
-				.setValue(DCState.NORTH, this.connectsTo(s1, level, p1, Direction.SOUTH))
-				.setValue(DCState.EAST, this.connectsTo(s2, level, p2, Direction.WEST))
-				.setValue(DCState.SOUTH, this.connectsTo(s3, level, p3, Direction.NORTH))
-				.setValue(DCState.WEST, this.connectsTo(s4, level, p4, Direction.EAST));
+		return super.getStateForPlacement(cont).setValue(DCState.NORTH, this.connectsTo(s1, level, p1, Direction.SOUTH)).setValue(DCState.EAST, this.connectsTo(s2, level, p2, Direction.WEST))
+		    .setValue(DCState.SOUTH, this.connectsTo(s3, level, p3, Direction.NORTH)).setValue(DCState.WEST, this.connectsTo(s4, level, p4, Direction.EAST));
 	}
 
 	@Override
@@ -111,14 +101,15 @@ public class FertilePlanterBlock extends FertileBlock {
 	}
 
 	@Override
-	public int getFertile(BlockGetter level, BlockPos pos, BlockState state) {
-		return DCState.getInt(state, FERTILE);
+	public BlockState fertileTargetSoil(int fertile, BlockState state) {
+		int f = Mth.clamp(fertile, 0, 9);
+		return state.setValue(FERTILE, f).setValue(MOISTURE, 7);
 	}
 
 	@Override
-	public BlockState fertileTargetSoil(int fertile, BlockState state) {
-		int f = Mth.clamp(fertile, 0, 3);
-		return state.setValue(FERTILE, f).setValue(MOISTURE, 7);
+	public BlockState mulchTargetSoil(int mulch, BlockState state) {
+		int f = Mth.clamp(mulch, 0, 2);
+		return state.setValue(MULCH, f).setValue(MOISTURE, 7);
 	}
 
 	@Override

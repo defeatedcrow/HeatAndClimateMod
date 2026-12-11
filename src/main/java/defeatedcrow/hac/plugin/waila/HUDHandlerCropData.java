@@ -56,8 +56,12 @@ public class HUDHandlerCropData implements IBlockComponentProvider {
 		if (config.get(FERTILE) && level.getBlock() instanceof FertileBlock) {
 			int f = FertileBlock.getFertile(level.getLevel(), level.getPosition(), level.getBlockState());
 			if (f >= 0) {
-				float stage = f / 4.0F;
+				float stage = f / 10.0F;
 				tooltip.add(Component.translatable("dcs.tip.waila.fertile_block").append(Component.literal(" ")).append(Component.translatable(String.format("%.0f %%", stage * 100F))));
+			}
+			boolean m = FertileBlock.isMulched(level.getLevel(), level.getPosition(), level.getBlockState());
+			if (m) {
+				tooltip.add(Component.translatable("dcs.tip.waila.mulched_block"));
 			}
 		}
 	}

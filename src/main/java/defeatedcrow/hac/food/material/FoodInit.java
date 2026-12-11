@@ -1100,7 +1100,7 @@ public class FoodInit {
 	public static final RegistryObject<Item> LEAF_MOLD = regItem("dust_leaf_mold", () -> new FertilizerItemDC(AGRI, "dust_leaf_mold", TagDC.ItemTag.LEAF_MOLD).setDomain("food"));
 	public static final RegistryObject<Item> FERTILIZER_MIXED = regItem("fertilizer_mixed", () -> new FertilizerItemDC(AGRI, "fertilizer_mixed", TagDC.ItemTag.FERTILIZER_ADV).setDomain("food"));
 
-	public static final RegistryObject<Item> BARK_MOLD = regItem("dust_bark_mold", () -> new MaterialItemDC(AGRI, "dust_bark_mold", TagDC.ItemTag.BARK_MOLD).setDomain("food"));
+	public static final RegistryObject<Item> BARK_MOLD = regItem("dust_bark_mold", () -> new MaterialItemDC(AGRI, "dust_bark_mold", TagDC.ItemTag.BARK_COMPOST).setDomain("food"));
 
 	public static final RegistryObject<Item> BIOMASS_PELLET = regItem("bio_briquet_raw", () -> new MaterialItemDC(AGRI, "bio_briquet_raw", null).setDomain("food"));
 	public static final RegistryObject<Item> BIOMASS_BRIQUET = regItem("bio_briquet", () -> new MaterialItemDC(AGRI, "bio_briquet", null).setDomain("food"));

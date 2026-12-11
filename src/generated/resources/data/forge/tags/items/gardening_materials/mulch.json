@@ -1,9 +1,9 @@
 {
   "values": [
+    "#forge:gardening_materials/bark_compost",
     "#forge:animal_feeds/hay",
     "#forge:animal_feeds/straw",
-    "#forge:dusts/wood",
-    "#forge:ingredients/fiber_wood",
-    "#forge:ingredients/fiber_plant"
+    "#forge:gardening_materials/bagasse",
+    "#forge:fallen_leaves"
   ]
 }
