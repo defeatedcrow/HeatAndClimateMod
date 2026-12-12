@@ -664,9 +664,9 @@ public abstract class ClimateCropBaseBlock extends BushBlock implements IClimate
 		if (DCState.getBool(thisState, DCState.WILD) || !isSuitableForGrowing(world, pos, thisState)) {
 			if (world.getRandom().nextInt(3) == 0)
 				return -1;
-		} else if (fertile > 2 && world.getRandom().nextInt(3) == 0) {
+		} else if (fertile > 5 && world.getRandom().nextInt(3) == 0) {
 			return 2;
-		} else if (fertile > 0 && world.getRandom().nextInt(11 - fertile) == 0) {
+		} else if (fertile > 0 && world.getRandom().nextInt(12 - fertile) == 0) {
 			return 1;
 		}
 		return 0;
