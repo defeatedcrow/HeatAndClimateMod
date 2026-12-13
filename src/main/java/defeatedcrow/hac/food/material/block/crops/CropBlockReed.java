@@ -154,15 +154,13 @@ public class CropBlockReed extends ClimateCropBaseBlock implements SimpleWaterlo
 
 	@Override
 	public List<JsonModelDC> getBlockModel() {
-		return ImmutableList.of(
-		    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/allium_0")),
+		return ImmutableList.of(new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/allium_0")),
 		    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/allium_1")),
 		    new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/reed_" + getSpeciesName(cropTier) + "_2")),
 		    new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/reed_" + getSpeciesName(cropTier) + "_f")),
 		    new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/reed_" + getSpeciesName(cropTier) + "_c")),
 		    new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/reed_" + getSpeciesName(cropTier) + "_d")),
-		    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/allium_0")),
-		    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/allium_1")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/allium_0")), new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/allium_1")),
 		    new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/reed_" + getSpeciesName(cropTier) + "_2")),
 		    new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/reed_" + getSpeciesName(cropTier) + "_f")),
 		    new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/reed_" + getSpeciesName(cropTier) + "_c")),
@@ -176,8 +174,8 @@ public class CropBlockReed extends ClimateCropBaseBlock implements SimpleWaterlo
 
 	@Override
 	public List<String> getStateNameSuffix() {
-		return ImmutableList.of("double=false,stage6=0", "double=false,stage6=1", "double=false,stage6=2", "double=false,stage6=3", "double=false,stage6=4", "double=false,stage6=5",
-		    "double=true,stage6=0", "double=true,stage6=1", "double=true,stage6=2", "double=true,stage6=3", "double=true,stage6=4", "double=true,stage6=5");
+		return ImmutableList.of("double=false,stage6=0", "double=false,stage6=1", "double=false,stage6=2", "double=false,stage6=3", "double=false,stage6=4", "double=false,stage6=5", "double=true,stage6=0", "double=true,stage6=1",
+		    "double=true,stage6=2", "double=true,stage6=3", "double=true,stage6=4", "double=true,stage6=5");
 	}
 
 	@Override
@@ -273,7 +271,7 @@ public class CropBlockReed extends ClimateCropBaseBlock implements SimpleWaterlo
 		if (t == CropTier.WILD) {
 			return DCAirflow.elements();
 		}
-		return DCAirflow.exceptTight();
+		return ImmutableList.of(DCAirflow.FLOW, DCAirflow.WIND);
 	}
 
 	@Override

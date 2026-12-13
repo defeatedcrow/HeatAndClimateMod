@@ -175,8 +175,8 @@ public class CropBlockMorningGlory extends ClimateCropBaseBlock {
 
 	@Override
 	public List<DCHumidity> getSuitableHum(CropTier t) {
-		if (t == CropTier.WILD) {
-			return ImmutableList.of(DCHumidity.NORMAL, DCHumidity.WET);
+		if (t == CropTier.RARE) {
+			return ImmutableList.of(DCHumidity.DRY, DCHumidity.NORMAL);
 		} else if (t == CropTier.COMMON) {
 			return ImmutableList.of(DCHumidity.NORMAL, DCHumidity.WET, DCHumidity.UNDERWATER);
 		}
@@ -185,7 +185,7 @@ public class CropBlockMorningGlory extends ClimateCropBaseBlock {
 
 	@Override
 	public List<DCAirflow> getSuitableAir(CropTier t) {
-		return ImmutableList.of(DCAirflow.NORMAL, DCAirflow.FLOW, DCAirflow.WIND);
+		return ImmutableList.of(DCAirflow.FLOW, DCAirflow.WIND);
 	}
 
 	@Override

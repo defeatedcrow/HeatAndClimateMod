@@ -43,10 +43,8 @@ public class CropBlockCereals extends ClimateCropBaseBlock {
 
 	@Override
 	public List<JsonModelDC> getBlockModel() {
-		return ImmutableList.of(
-		    new JsonModelDC("dcs_climate:block/dcs_crop", ImmutableMap.of("crop", "dcs_climate:block/crop/cereals_0")),
-		    new JsonModelDC("dcs_climate:block/dcs_crop", ImmutableMap.of("crop", "dcs_climate:block/crop/cereals_1")),
-		    new JsonModelDC("dcs_climate:block/dcs_crop", ImmutableMap.of("crop", "dcs_climate:block/crop/cereals_2")),
+		return ImmutableList.of(new JsonModelDC("dcs_climate:block/dcs_crop", ImmutableMap.of("crop", "dcs_climate:block/crop/cereals_0")),
+		    new JsonModelDC("dcs_climate:block/dcs_crop", ImmutableMap.of("crop", "dcs_climate:block/crop/cereals_1")), new JsonModelDC("dcs_climate:block/dcs_crop", ImmutableMap.of("crop", "dcs_climate:block/crop/cereals_2")),
 		    new JsonModelDC("dcs_climate:block/dcs_crop", ImmutableMap.of("crop", "dcs_climate:block/crop/cereals_" + getSpeciesName(cropTier) + "_f")),
 		    new JsonModelDC("dcs_climate:block/dcs_crop", ImmutableMap.of("crop", "dcs_climate:block/crop/cereals_" + getSpeciesName(cropTier) + "_c")),
 		    new JsonModelDC("dcs_climate:block/dcs_crop", ImmutableMap.of("crop", "dcs_climate:block/crop/cereals_" + getSpeciesName(cropTier) + "_d")));
@@ -140,12 +138,15 @@ public class CropBlockCereals extends ClimateCropBaseBlock {
 
 	@Override
 	public List<DCHumidity> getSuitableHum(CropTier t) {
+		if (t == CropTier.COMMON) {
+			return ImmutableList.of(DCHumidity.DRY, DCHumidity.NORMAL);
+		}
 		return ImmutableList.of(DCHumidity.NORMAL, DCHumidity.WET);
 	}
 
 	@Override
 	public List<DCAirflow> getSuitableAir(CropTier t) {
-		return ImmutableList.of(DCAirflow.NORMAL, DCAirflow.FLOW, DCAirflow.WIND);
+		return ImmutableList.of(DCAirflow.FLOW, DCAirflow.WIND);
 	}
 
 	@Override

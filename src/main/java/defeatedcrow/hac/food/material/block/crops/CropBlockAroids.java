@@ -150,37 +150,32 @@ public class CropBlockAroids extends ClimateCropBaseBlock implements SimpleWater
 	@Override
 	public List<JsonModelDC> getBlockModel() {
 		if (getTier() == CropTier.WILD) {
-			return ImmutableList.of(
-			    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/aroids_0")),
+			return ImmutableList.of(new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/aroids_0")),
 			    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/aroids_1")),
 			    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_2")),
-			    new JsonModelDC("dcs_climate:block/dcs_crop_rosette", ImmutableMap.of("crop", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_f",
-			        "leaves1", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_leaves1",
-			        "leaves2", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_leaves2")),
-			    new JsonModelDC("dcs_climate:block/dcs_crop_rosette", ImmutableMap.of("crop", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_2",
-			        "leaves1", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_leaves1",
-			        "leaves2", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_leaves2")),
+			    new JsonModelDC("dcs_climate:block/dcs_crop_rosette", ImmutableMap.of("crop", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_f", "leaves1",
+			        "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_leaves1", "leaves2", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_leaves2")),
+			    new JsonModelDC("dcs_climate:block/dcs_crop_rosette", ImmutableMap.of("crop", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_2", "leaves1",
+			        "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_leaves1", "leaves2", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_leaves2")),
 			    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_d")));
 
 		} else if (getTier() == CropTier.RARE) {
-			return ImmutableList.of(
-			    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/aroids_0")),
+			return ImmutableList.of(new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/aroids_0")),
 			    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/aroids_1")),
 			    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_2")),
-			    new JsonModelDC("dcs_climate:block/dcs_crop_large_leaves", ImmutableMap.of("crop", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_2",
-			        "leaves", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_leaves1")),
-			    new JsonModelDC("dcs_climate:block/dcs_crop_large_leaves", ImmutableMap.of("crop", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_2",
-			        "leaves", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_leaves1")),
+			    new JsonModelDC("dcs_climate:block/dcs_crop_large_leaves", ImmutableMap.of("crop", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_2", "leaves",
+			        "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_leaves1")),
+			    new JsonModelDC("dcs_climate:block/dcs_crop_large_leaves", ImmutableMap.of("crop", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_2", "leaves",
+			        "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_leaves1")),
 			    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_f")));
 		} else {
-			return ImmutableList.of(
-			    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/aroids_0")),
+			return ImmutableList.of(new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/aroids_0")),
 			    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/aroids_1")),
 			    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_2")),
-			    new JsonModelDC("dcs_climate:block/dcs_crop_large_leaves", ImmutableMap.of("crop", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_f",
-			        "leaves", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_leaves1")),
-			    new JsonModelDC("dcs_climate:block/dcs_crop_large_leaves", ImmutableMap.of("crop", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_2",
-			        "leaves", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_leaves1")),
+			    new JsonModelDC("dcs_climate:block/dcs_crop_large_leaves", ImmutableMap.of("crop", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_f", "leaves",
+			        "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_leaves1")),
+			    new JsonModelDC("dcs_climate:block/dcs_crop_large_leaves", ImmutableMap.of("crop", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_2", "leaves",
+			        "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_leaves1")),
 			    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/aroids_" + getSpeciesName(cropTier) + "_d")));
 		}
 	}
@@ -280,7 +275,7 @@ public class CropBlockAroids extends ClimateCropBaseBlock implements SimpleWater
 	@Override
 	public List<DCHumidity> getSuitableHum(CropTier t) {
 		return switch (t) {
-		case WILD -> ImmutableList.of(DCHumidity.WET, DCHumidity.UNDERWATER);
+		case WILD, COMMON -> ImmutableList.of(DCHumidity.WET, DCHumidity.UNDERWATER);
 		default -> ImmutableList.of(DCHumidity.NORMAL, DCHumidity.WET);
 		};
 	}

@@ -127,7 +127,10 @@ public class CropBlockGourd extends CropBaseVine {
 
 	@Override
 	public List<DCAirflow> getSuitableAir(CropTier t) {
-		return ImmutableList.of(DCAirflow.NORMAL, DCAirflow.FLOW, DCAirflow.WIND);
+		if (t == CropTier.RARE) {
+			return ImmutableList.of(DCAirflow.NORMAL, DCAirflow.FLOW);
+		}
+		return ImmutableList.of(DCAirflow.FLOW, DCAirflow.WIND);
 	}
 
 	@Override

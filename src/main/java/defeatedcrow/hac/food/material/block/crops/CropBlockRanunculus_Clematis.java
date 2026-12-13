@@ -135,7 +135,7 @@ public class CropBlockRanunculus_Clematis extends CropBaseVine {
 
 	@Override
 	public List<DCAirflow> getSuitableAir(CropTier t) {
-		return ImmutableList.of(DCAirflow.NORMAL, DCAirflow.FLOW, DCAirflow.WIND);
+		return ImmutableList.of(DCAirflow.NORMAL, DCAirflow.FLOW);
 	}
 
 	@Override

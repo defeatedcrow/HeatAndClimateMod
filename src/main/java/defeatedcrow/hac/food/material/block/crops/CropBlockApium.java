@@ -43,8 +43,7 @@ public class CropBlockApium extends ClimateCropBaseBlock {
 
 	@Override
 	public List<JsonModelDC> getBlockModel() {
-		return ImmutableList.of(
-		    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/leaf_0")),
+		return ImmutableList.of(new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/leaf_0")),
 		    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/apium_1")),
 		    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/apium_" + getSpeciesName(cropTier) + "_2")),
 		    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/apium_" + getSpeciesName(cropTier) + "_f")),
@@ -150,6 +149,8 @@ public class CropBlockApium extends ClimateCropBaseBlock {
 
 	@Override
 	public List<DCHumidity> getSuitableHum(CropTier t) {
+		if (t == CropTier.WILD)
+			return ImmutableList.of(DCHumidity.WET, DCHumidity.UNDERWATER);
 		return ImmutableList.of(DCHumidity.NORMAL, DCHumidity.WET);
 	}
 

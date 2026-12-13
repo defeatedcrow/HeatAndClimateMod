@@ -38,7 +38,7 @@ public class CropBlockMallow extends ClimateCropBaseBlock {
 
 	public CropBlockMallow(CropTier t) {
 		super(t);
-		this.registerDefaultState(this.stateDefinition.any().setValue(DCState.DOUBLE, Boolean.valueOf(false)).setValue(DCState.STAGE6, Integer.valueOf(0)).setValue(DCState.WILD, false));
+		this.registerDefaultState(this.stateDefinition.any().setValue(DCState.DOUBLE, false).setValue(DCState.STAGE6, 0).setValue(DCState.WILD, false));
 	}
 
 	@Override
@@ -119,19 +119,17 @@ public class CropBlockMallow extends ClimateCropBaseBlock {
 
 	@Override
 	public List<JsonModelDC> getBlockModel() {
-		return ImmutableList.of(
-				new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/solanum_0")),
-				new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/solanum_1")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/mallow_" + getSpeciesName(cropTier) + "_2")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/mallow_" + getSpeciesName(cropTier) + "_f")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/mallow_" + getSpeciesName(cropTier) + "_c")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/mallow_" + getSpeciesName(cropTier) + "_d")),
-				new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/solanum_0")),
-				new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/solanum_1")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/mallow_" + getSpeciesName(cropTier) + "_2")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/mallow_" + getSpeciesName(cropTier) + "_f")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/mallow_" + getSpeciesName(cropTier) + "_c")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/mallow_" + getSpeciesName(cropTier) + "_d")));
+		return ImmutableList.of(new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/solanum_0")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/solanum_1")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/mallow_" + getSpeciesName(cropTier) + "_2")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/mallow_" + getSpeciesName(cropTier) + "_f")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/mallow_" + getSpeciesName(cropTier) + "_c")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/mallow_" + getSpeciesName(cropTier) + "_d")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/solanum_0")), new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/solanum_1")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/mallow_" + getSpeciesName(cropTier) + "_2")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/mallow_" + getSpeciesName(cropTier) + "_f")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/mallow_" + getSpeciesName(cropTier) + "_c")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/mallow_" + getSpeciesName(cropTier) + "_d")));
 	}
 
 	@Override
@@ -141,8 +139,8 @@ public class CropBlockMallow extends ClimateCropBaseBlock {
 
 	@Override
 	public List<String> getStateNameSuffix() {
-		return ImmutableList.of("double=false,stage6=0", "double=false,stage6=1", "double=false,stage6=2", "double=false,stage6=3", "double=false,stage6=4", "double=false,stage6=5",
-				"double=true,stage6=0", "double=true,stage6=1", "double=true,stage6=2", "double=true,stage6=3", "double=true,stage6=4", "double=true,stage6=5");
+		return ImmutableList.of("double=false,stage6=0", "double=false,stage6=1", "double=false,stage6=2", "double=false,stage6=3", "double=false,stage6=4", "double=false,stage6=5", "double=true,stage6=0", "double=true,stage6=1",
+		    "double=true,stage6=2", "double=true,stage6=3", "double=true,stage6=4", "double=true,stage6=5");
 	}
 
 	@Override
@@ -164,45 +162,35 @@ public class CropBlockMallow extends ClimateCropBaseBlock {
 
 	@Override
 	public BlockState getFlowerState(BlockState state) {
-		return state.setValue(DCState.STAGE6, Integer.valueOf(3));
+		return state.setValue(DCState.STAGE6, 3);
 	}
 
 	@Override
 	public int getContinuousRegistance(CropTier t) {
-		switch (t) {
-		case WILD:
-			return 2;
-		default:
-			return 3;
-		}
+		return switch (t) {
+		case WILD -> 2;
+		default -> 3;
+		};
 	}
 
 	@Override
 	public ItemLike getSeedItem(CropTier t) {
-		switch (t) {
-		case COMMON:
-			return FoodInit.BLOCK_ML_COTTON.get();
-		case RARE:
-			return FoodInit.BLOCK_ML_BLUE.get();
-		case EPIC:
-			return FoodInit.BLOCK_ML_TROPICAL.get();
-		default:
-			return FoodInit.BLOCK_ML_JUTE.get();
-		}
+		return switch (t) {
+		case COMMON -> FoodInit.BLOCK_ML_COTTON.get();
+		case RARE -> FoodInit.BLOCK_ML_BLUE.get();
+		case EPIC -> FoodInit.BLOCK_ML_TROPICAL.get();
+		default -> FoodInit.BLOCK_ML_JUTE.get();
+		};
 	}
 
 	@Override
 	public Item getCropItem(CropTier t) {
-		switch (t) {
-		case COMMON:
-			return FoodInit.CROP_ML_COTTON.get();
-		case RARE:
-			return FoodInit.CROP_ML_BLUE.get();
-		case EPIC:
-			return FoodInit.CROP_ML_TROPICAL.get();
-		default:
-			return FoodInit.CROP_ML_JUTE.get();
-		}
+		return switch (t) {
+		case COMMON -> FoodInit.CROP_ML_COTTON.get();
+		case RARE -> FoodInit.CROP_ML_BLUE.get();
+		case EPIC -> FoodInit.CROP_ML_TROPICAL.get();
+		default -> FoodInit.CROP_ML_JUTE.get();
+		};
 	}
 
 	@Override
@@ -218,30 +206,22 @@ public class CropBlockMallow extends ClimateCropBaseBlock {
 
 	@Override
 	public Optional<Block> getMutationTarget(CropTier t) {
-		switch (t) {
-		case WILD:
-			return Optional.of(FoodInit.BLOCK_ML_JUTE.get());
-		case COMMON:
-			return Optional.of(FoodInit.BLOCK_ML_COTTON.get());
-		case RARE:
-			return Optional.of(FoodInit.BLOCK_ML_BLUE.get());
-		case EPIC:
-			return Optional.of(FoodInit.BLOCK_ML_TROPICAL.get());
-		default:
-			return Optional.empty();
-		}
+		return switch (t) {
+		case WILD -> Optional.of(FoodInit.BLOCK_ML_JUTE.get());
+		case COMMON -> Optional.of(FoodInit.BLOCK_ML_COTTON.get());
+		case RARE -> Optional.of(FoodInit.BLOCK_ML_BLUE.get());
+		case EPIC -> Optional.of(FoodInit.BLOCK_ML_TROPICAL.get());
+		default -> Optional.empty();
+		};
 	}
 
 	@Override
 	public List<SoilType> getSoilTypes(CropTier t) {
-		switch (t) {
-		case WILD:
-			return ImmutableList.of(SoilType.FARMLAND, SoilType.DIRT, SoilType.SAND);
-		case COMMON:
-			return ImmutableList.of(SoilType.FARMLAND, SoilType.DIRT);
-		default:
-			return ImmutableList.of(SoilType.FARMLAND);
-		}
+		return switch (t) {
+		case WILD -> ImmutableList.of(SoilType.FARMLAND, SoilType.DIRT, SoilType.SAND);
+		case COMMON -> ImmutableList.of(SoilType.FARMLAND, SoilType.DIRT);
+		default -> ImmutableList.of(SoilType.FARMLAND);
+		};
 	}
 
 	@Override
@@ -254,37 +234,33 @@ public class CropBlockMallow extends ClimateCropBaseBlock {
 
 	@Override
 	public List<DCHumidity> getSuitableHum(CropTier t) {
-		if (t == CropTier.WILD) {
-			return ImmutableList.of(DCHumidity.DRY, DCHumidity.NORMAL, DCHumidity.WET);
-		}
-		return ImmutableList.of(DCHumidity.NORMAL, DCHumidity.WET);
+		return switch (t) {
+		case WILD -> ImmutableList.of(DCHumidity.DRY, DCHumidity.NORMAL, DCHumidity.WET);
+		case COMMON -> ImmutableList.of(DCHumidity.DRY, DCHumidity.NORMAL);
+		default -> ImmutableList.of(DCHumidity.NORMAL, DCHumidity.WET);
+		};
 	}
 
 	@Override
 	public List<DCAirflow> getSuitableAir(CropTier t) {
-		return ImmutableList.of(DCAirflow.NORMAL, DCAirflow.FLOW, DCAirflow.WIND);
+		return ImmutableList.of(DCAirflow.FLOW, DCAirflow.WIND);
 	}
 
 	@Override
 	public List<String> getGeneratedBiomeTag(CropTier t) {
-		switch (t) {
-		case WILD:
-			return ImmutableList.of("SANDY", "SAVANNA");
-		case COMMON:
-			return ImmutableList.of("SAVANNA");
-		default:
-			return Lists.newArrayList();
-		}
+		return switch (t) {
+		case WILD -> ImmutableList.of("SANDY", "SAVANNA");
+		case COMMON -> ImmutableList.of("SAVANNA");
+		default -> Lists.newArrayList();
+		};
 	}
 
 	@Override
 	public List<String> getAvoidBiomeTag(CropTier t) {
-		switch (t) {
-		case WILD, COMMON:
-			return ImmutableList.of("COLD", "WET");
-		default:
-			return Lists.newArrayList();
-		}
+		return switch (t) {
+		case WILD, COMMON -> ImmutableList.of("COLD", "WET");
+		default -> Lists.newArrayList();
+		};
 	}
 
 	@Override

@@ -57,14 +57,13 @@ public abstract class LivingEntityMixin implements IForgeLivingEntity {
 		if (liv.isAlive() && ConfigCommonBuilder.INSTANCE.enTightEffect.get() && liv.getType().getCategory() != MobCategory.MONSTER && !(liv instanceof Bat) && !(liv instanceof WaterAnimal)) {
 			BlockPos pos = BlockPos.containing(liv.getX(), liv.getEyeY(), liv.getZ());
 			IClimate clm = new ClimateSupplier(liv.level(), pos).get();
-			if (clm.getAirflow() == DCAirflow.TIGHT && clm.getHumidity() != DCHumidity.UNDERWATER) {
-				return liv.getMobType() == MobType.UNDEAD;
+			if (clm.getAirflow() == DCAirflow.TIGHT && clm.getHumidity() != DCHumidity.UNDERWATER && !liv.isUnderWater()) {
+				return liv.getMobType() != MobType.UNDEAD;
 			}
-
-			if (type == ForgeMod.WATER_TYPE.get() || liv.isUnderWater())
-				return liv.canBreatheUnderwater();
 		}
 
+		if (type == ForgeMod.WATER_TYPE.get())
+			return !self().canBreatheUnderwater();
 		return type.canDrownIn(self());
 	}
 

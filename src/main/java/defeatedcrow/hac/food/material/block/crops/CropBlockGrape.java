@@ -144,7 +144,7 @@ public class CropBlockGrape extends CropBaseVine {
 
 	@Override
 	public List<DCHumidity> getSuitableHum(CropTier t) {
-		return ImmutableList.of(DCHumidity.DRY, DCHumidity.NORMAL, DCHumidity.WET);
+		return ImmutableList.of(DCHumidity.NORMAL, DCHumidity.WET);
 	}
 
 	@Override

@@ -36,7 +36,7 @@ public class CropBlockRanunculus_Delphinium extends ClimateCropBaseBlock {
 
 	public CropBlockRanunculus_Delphinium(CropTier t) {
 		super(t);
-		this.registerDefaultState(this.stateDefinition.any().setValue(DCState.DOUBLE, Boolean.valueOf(false)).setValue(DCState.STAGE6, Integer.valueOf(0)).setValue(DCState.WILD, false));
+		this.registerDefaultState(this.stateDefinition.any().setValue(DCState.DOUBLE, false).setValue(DCState.STAGE6, 0).setValue(DCState.WILD, false));
 	}
 
 	@Override
@@ -111,19 +111,17 @@ public class CropBlockRanunculus_Delphinium extends ClimateCropBaseBlock {
 
 	@Override
 	public List<JsonModelDC> getBlockModel() {
-		return ImmutableList.of(
-				new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_0")),
-				new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_1")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_delphinium_2")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_delphinium_3")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_delphinium_f")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_delphinium_d")),
-				new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_0")),
-				new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_1")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_delphinium_2")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_delphinium_3")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_delphinium_f")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_delphinium_d")));
+		return ImmutableList.of(new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_0")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_1")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_delphinium_2")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_delphinium_3")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_delphinium_f")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_delphinium_d")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_0")), new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_1")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_delphinium_2")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_delphinium_3")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_delphinium_f")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/ranunculus_delphinium_d")));
 	}
 
 	@Override
@@ -133,8 +131,8 @@ public class CropBlockRanunculus_Delphinium extends ClimateCropBaseBlock {
 
 	@Override
 	public List<String> getStateNameSuffix() {
-		return ImmutableList.of("double=false,stage6=0", "double=false,stage6=1", "double=false,stage6=2", "double=false,stage6=3", "double=false,stage6=4", "double=false,stage6=5",
-				"double=true,stage6=0", "double=true,stage6=1", "double=true,stage6=2", "double=true,stage6=3", "double=true,stage6=4", "double=true,stage6=5");
+		return ImmutableList.of("double=false,stage6=0", "double=false,stage6=1", "double=false,stage6=2", "double=false,stage6=3", "double=false,stage6=4", "double=false,stage6=5", "double=true,stage6=0", "double=true,stage6=1",
+		    "double=true,stage6=2", "double=true,stage6=3", "double=true,stage6=4", "double=true,stage6=5");
 	}
 
 	@Override
@@ -146,7 +144,7 @@ public class CropBlockRanunculus_Delphinium extends ClimateCropBaseBlock {
 
 	@Override
 	public BlockState getFeatureState() {
-		return this.defaultBlockState().setValue(DCState.STAGE6, Integer.valueOf(2)).setValue(DCState.WILD, true);
+		return this.defaultBlockState().setValue(DCState.STAGE6, 2).setValue(DCState.WILD, true);
 	}
 
 	/* ICropData */
@@ -163,7 +161,7 @@ public class CropBlockRanunculus_Delphinium extends ClimateCropBaseBlock {
 
 	@Override
 	public BlockState getFlowerState(BlockState state) {
-		return state.setValue(DCState.STAGE6, Integer.valueOf(4));
+		return state.setValue(DCState.STAGE6, 4);
 	}
 
 	@Override
@@ -183,18 +181,13 @@ public class CropBlockRanunculus_Delphinium extends ClimateCropBaseBlock {
 
 	@Override
 	public Optional<Block> getMutationTarget(CropTier t) {
-		switch (t) {
-		case WILD:
-			return Optional.of(FoodInit.BLOCK_RA_ANEMONE.get());
-		case COMMON:
-			return Optional.of(FoodInit.BLOCK_RA_DELPHINIUM.get());
-		case RARE:
-			return Optional.of(FoodInit.BLOCK_RA_CLEMATIS.get());
-		case EPIC:
-			return Optional.of(FoodInit.BLOCK_RA_MONKSHOOD.get());
-		default:
-			return Optional.empty();
-		}
+		return switch (t) {
+		case WILD -> Optional.of(FoodInit.BLOCK_RA_ANEMONE.get());
+		case COMMON -> Optional.of(FoodInit.BLOCK_RA_DELPHINIUM.get());
+		case RARE -> Optional.of(FoodInit.BLOCK_RA_CLEMATIS.get());
+		case EPIC -> Optional.of(FoodInit.BLOCK_RA_MONKSHOOD.get());
+		default -> Optional.empty();
+		};
 	}
 
 	@Override
@@ -214,27 +207,23 @@ public class CropBlockRanunculus_Delphinium extends ClimateCropBaseBlock {
 
 	@Override
 	public List<DCAirflow> getSuitableAir(CropTier t) {
-		return ImmutableList.of(DCAirflow.NORMAL, DCAirflow.FLOW, DCAirflow.WIND);
+		return ImmutableList.of(DCAirflow.FLOW, DCAirflow.WIND);
 	}
 
 	@Override
 	public List<String> getGeneratedBiomeTag(CropTier t) {
-		switch (t) {
-		case COMMON:
-			return ImmutableList.of("FOREST", "MOUNTAIN");
-		default:
-			return Lists.newArrayList();
-		}
+		return switch (t) {
+		case COMMON -> ImmutableList.of("FOREST", "MOUNTAIN");
+		default -> Lists.newArrayList();
+		};
 	}
 
 	@Override
 	public List<String> getAvoidBiomeTag(CropTier t) {
-		switch (t) {
-		case COMMON:
-			return ImmutableList.of("HOT", "LOWLAND");
-		default:
-			return Lists.newArrayList();
-		}
+		return switch (t) {
+		case COMMON -> ImmutableList.of("HOT", "LOWLAND");
+		default -> Lists.newArrayList();
+		};
 	}
 
 	@Override

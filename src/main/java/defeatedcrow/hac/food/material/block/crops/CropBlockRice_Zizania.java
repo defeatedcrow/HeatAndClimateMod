@@ -46,11 +46,7 @@ public class CropBlockRice_Zizania extends ClimateCropBaseBlock implements Simpl
 
 	public CropBlockRice_Zizania(CropTier t) {
 		super(t);
-		this.registerDefaultState(this.stateDefinition.any()
-				.setValue(DCState.DOUBLE, Boolean.valueOf(false))
-				.setValue(DCState.STAGE6, Integer.valueOf(0))
-				.setValue(WATERLOGGED, false)
-				.setValue(DCState.WILD, false));
+		this.registerDefaultState(this.stateDefinition.any().setValue(DCState.DOUBLE, false).setValue(DCState.STAGE6, 0).setValue(WATERLOGGED, false).setValue(DCState.WILD, false));
 	}
 
 	@Override
@@ -82,7 +78,7 @@ public class CropBlockRice_Zizania extends ClimateCropBaseBlock implements Simpl
 	public boolean placeLiquid(LevelAccessor level, BlockPos pos, BlockState state, FluidState water) {
 		if (!state.getValue(BlockStateProperties.WATERLOGGED) && water.getType() == Fluids.WATER) {
 			if (!level.isClientSide()) {
-				level.setBlock(pos, state.setValue(BlockStateProperties.WATERLOGGED, Boolean.valueOf(true)), 3);
+				level.setBlock(pos, state.setValue(BlockStateProperties.WATERLOGGED, true), 3);
 				level.scheduleTick(pos, water.getType(), water.getType().getTickDelay(level));
 			}
 			return true;
@@ -157,19 +153,15 @@ public class CropBlockRice_Zizania extends ClimateCropBaseBlock implements Simpl
 
 	@Override
 	public List<JsonModelDC> getBlockModel() {
-		return ImmutableList.of(
-				new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_0")),
-				new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_1")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_zizania_2")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_zizania_f")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_zizania_c")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_zizania_d")),
-				new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_0")),
-				new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_1")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_zizania_2")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_zizania_f")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_zizania_c")),
-				new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_zizania_d")));
+		return ImmutableList.of(new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_0")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_1")), new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_zizania_2")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_zizania_f")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_zizania_c")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_under", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_zizania_d")), new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_0")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_1")), new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_zizania_2")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_zizania_f")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_zizania_c")),
+		    new JsonModelDC("dcs_climate:block/dcs_cross_upper", ImmutableMap.of("cross", "dcs_climate:block/crop/rice_zizania_d")));
 	}
 
 	@Override
@@ -179,8 +171,8 @@ public class CropBlockRice_Zizania extends ClimateCropBaseBlock implements Simpl
 
 	@Override
 	public List<String> getStateNameSuffix() {
-		return ImmutableList.of("double=false,stage6=0", "double=false,stage6=1", "double=false,stage6=2", "double=false,stage6=3", "double=false,stage6=4", "double=false,stage6=5",
-				"double=true,stage6=0", "double=true,stage6=1", "double=true,stage6=2", "double=true,stage6=3", "double=true,stage6=4", "double=true,stage6=5");
+		return ImmutableList.of("double=false,stage6=0", "double=false,stage6=1", "double=false,stage6=2", "double=false,stage6=3", "double=false,stage6=4", "double=false,stage6=5", "double=true,stage6=0", "double=true,stage6=1",
+		    "double=true,stage6=2", "double=true,stage6=3", "double=true,stage6=4", "double=true,stage6=5");
 	}
 
 	@Override
@@ -192,7 +184,7 @@ public class CropBlockRice_Zizania extends ClimateCropBaseBlock implements Simpl
 
 	@Override
 	public BlockState getFeatureState() {
-		return this.defaultBlockState().setValue(DCState.STAGE6, Integer.valueOf(2)).setValue(DCState.WILD, true);
+		return this.defaultBlockState().setValue(DCState.STAGE6, 2).setValue(DCState.WILD, true);
 	}
 
 	/* ICropData */
@@ -209,7 +201,7 @@ public class CropBlockRice_Zizania extends ClimateCropBaseBlock implements Simpl
 
 	@Override
 	public BlockState getFlowerState(BlockState state) {
-		return state.setValue(DCState.STAGE6, Integer.valueOf(3));
+		return state.setValue(DCState.STAGE6, 3);
 	}
 
 	@Override
@@ -224,52 +216,39 @@ public class CropBlockRice_Zizania extends ClimateCropBaseBlock implements Simpl
 
 	@Override
 	public ItemLike getSeedItem(CropTier t) {
-		switch (t) {
-		case COMMON:
-			return FoodInit.BLOCK_RI_SHORT.get();
-		case RARE:
-			return FoodInit.BLOCK_RI_AROMA.get();
-		default:
-			return FoodInit.BLOCK_RI_ZIZANIA.get();
-		}
+		return switch (t) {
+		case COMMON -> FoodInit.BLOCK_RI_SHORT.get();
+		case RARE -> FoodInit.BLOCK_RI_AROMA.get();
+		default -> FoodInit.BLOCK_RI_ZIZANIA.get();
+		};
 	}
 
 	@Override
 	public Item getCropItem(CropTier t) {
-		switch (t) {
-		case COMMON:
-			return FoodInit.CROP_RI_SHORT.get();
-		case RARE:
-			return FoodInit.CROP_RI_AROMA.get();
-		default:
-			return FoodInit.CROP_RI_ZIZANIA.get();
-		}
+		return switch (t) {
+		case COMMON -> FoodInit.CROP_RI_SHORT.get();
+		case RARE -> FoodInit.CROP_RI_AROMA.get();
+		default -> FoodInit.CROP_RI_ZIZANIA.get();
+		};
 	}
 
 	@Override
 	public Optional<Block> getMutationTarget(CropTier t) {
-		switch (t) {
-		case WILD:
-			return Optional.of(FoodInit.BLOCK_RI_ZIZANIA.get());
-		case COMMON:
-			return Optional.of(FoodInit.BLOCK_RI_SHORT.get());
-		case RARE:
-			return Optional.of(FoodInit.BLOCK_RI_AROMA.get());
-		default:
-			return Optional.empty();
-		}
+		return switch (t) {
+		case WILD -> Optional.of(FoodInit.BLOCK_RI_ZIZANIA.get());
+		case COMMON -> Optional.of(FoodInit.BLOCK_RI_SHORT.get());
+		case RARE -> Optional.of(FoodInit.BLOCK_RI_AROMA.get());
+		default -> Optional.empty();
+		};
 	}
 
 	@Override
 	public List<SoilType> getSoilTypes(CropTier t) {
-		switch (t) {
-		case COMMON:
-			return ImmutableList.of(SoilType.FARMLAND, SoilType.MUD);
-		case WILD:
-			return ImmutableList.of(SoilType.FARMLAND, SoilType.DIRT, SoilType.MUD, SoilType.SAND);
-		default:
-			return ImmutableList.of(SoilType.FARMLAND, SoilType.MUD);
-		}
+		return switch (t) {
+		case COMMON -> ImmutableList.of(SoilType.FARMLAND, SoilType.MUD);
+		case WILD -> ImmutableList.of(SoilType.FARMLAND, SoilType.DIRT, SoilType.MUD, SoilType.SAND);
+		default -> ImmutableList.of(SoilType.FARMLAND, SoilType.MUD);
+		};
 	}
 
 	@Override
@@ -279,7 +258,7 @@ public class CropBlockRice_Zizania extends ClimateCropBaseBlock implements Simpl
 
 	@Override
 	public List<DCHumidity> getSuitableHum(CropTier t) {
-		return ImmutableList.of(DCHumidity.NORMAL, DCHumidity.WET, DCHumidity.UNDERWATER);
+		return ImmutableList.of(DCHumidity.WET, DCHumidity.UNDERWATER);
 	}
 
 	@Override
@@ -289,22 +268,18 @@ public class CropBlockRice_Zizania extends ClimateCropBaseBlock implements Simpl
 
 	@Override
 	public List<String> getGeneratedBiomeTag(CropTier t) {
-		switch (t) {
-		case WILD:
-			return ImmutableList.of("SWAMP", "RIVER");
-		default:
-			return Lists.newArrayList();
-		}
+		return switch (t) {
+		case WILD -> ImmutableList.of("SWAMP", "RIVER");
+		default -> Lists.newArrayList();
+		};
 	}
 
 	@Override
 	public List<String> getAvoidBiomeTag(CropTier t) {
-		switch (t) {
-		case WILD:
-			return ImmutableList.of("COLD");
-		default:
-			return Lists.newArrayList();
-		}
+		return switch (t) {
+		case WILD -> ImmutableList.of("COLD");
+		default -> Lists.newArrayList();
+		};
 	}
 
 	@Override
