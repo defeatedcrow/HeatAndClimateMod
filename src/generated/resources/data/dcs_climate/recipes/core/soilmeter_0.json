@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "X": {
+      "tag": "forge:glass"
+    },
+    "Y": {
+      "tag": "forge:crafting_tools/screwdriver"
+    },
+    "Z": {
+      "tag": "forge:ingots/silver"
+    }
+  },
+  "pattern": [
+    "X",
+    "Y",
+    "Z"
+  ],
+  "result": {
+    "item": "dcs_climate:main/soilmeter"
+  },
+  "show_notification": true
+}

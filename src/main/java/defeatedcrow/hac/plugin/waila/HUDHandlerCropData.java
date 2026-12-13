@@ -63,6 +63,8 @@ public class HUDHandlerCropData implements IBlockComponentProvider {
 			if (m) {
 				tooltip.add(Component.translatable("dcs.tip.waila.mulched_block"));
 			}
+			int d = FertileBlock.getDrainage(level.getLevel(), level.getPosition(), level.getBlockState());
+			tooltip.add(Component.translatable("dcs.tip.waila.soil_drainage_" + d));
 		}
 	}
 

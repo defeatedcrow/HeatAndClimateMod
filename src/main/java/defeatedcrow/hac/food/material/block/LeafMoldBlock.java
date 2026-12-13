@@ -36,11 +36,13 @@ public class LeafMoldBlock extends BlockDC implements IRapidCollectables {
 	final String name;
 	private String domain = "container";
 	private final Supplier<Item> dropItem;
+	private final boolean force;
 
-	public LeafMoldBlock(String s, Supplier<Item> drop) {
+	public LeafMoldBlock(String s, Supplier<Item> drop, boolean forceDrop) {
 		super(getProp());
 		name = s;
 		dropItem = drop;
+		force = forceDrop;
 	}
 
 	public static BlockBehaviour.Properties getProp() {
@@ -119,26 +121,34 @@ public class LeafMoldBlock extends BlockDC implements IRapidCollectables {
 	@Override
 	public List<ItemStack> getDropList(Level level, BlockPos pos, BlockState state, ItemStack tool) {
 		List<ItemStack> ret = Lists.newArrayList();
-		int luck = 2;
-		int l = 0;
-		if (!tool.isEmpty() && tool.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE) > 0) {
-			l = tool.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE);
-			luck += l;
+		int count = 1;
+		if (force) {
+			count = 9;
+		} else {
+			int luck = 2;
+			if (!tool.isEmpty() && tool.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE) > 0) {
+				luck += tool.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE);
+			}
+			count = 2 + DCUtil.rand.nextInt(luck);
 		}
-		ret.add(new ItemStack(getItem(), 2 + DCUtil.rand.nextInt(luck)));
+		ret.add(new ItemStack(getItem(), count));
 		return ret;
 	}
 
 	@Override
 	public boolean doCollect(Level level, BlockPos pos, BlockState state, @Nullable Player player, ItemStack tool) {
 		ItemEntity drop;
-		int luck = 2;
-		int l = 0;
-		if (!tool.isEmpty() && tool.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE) > 0) {
-			l = tool.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE);
-			luck += l;
+		int count = 1;
+		if (force) {
+			count = 9;
+		} else {
+			int luck = 2;
+			if (!tool.isEmpty() && tool.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE) > 0) {
+				luck += tool.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE);
+			}
+			count = 2 + DCUtil.rand.nextInt(luck);
 		}
-		ItemStack ret = new ItemStack(getItem(), 2 + DCUtil.rand.nextInt(luck));
+		ItemStack ret = new ItemStack(getItem(), count);
 		if (player != null) {
 			drop = new ItemEntity(level, player.getX(), player.getY() + 0.15D, player.getZ(), ret);
 		} else {

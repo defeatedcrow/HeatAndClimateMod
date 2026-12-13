@@ -51,6 +51,7 @@ import defeatedcrow.hac.core.material.item.tool.LureItem;
 import defeatedcrow.hac.core.material.item.tool.ScrewdriverItem;
 import defeatedcrow.hac.core.material.item.tool.SeedingPotItem;
 import defeatedcrow.hac.core.material.item.tool.SoapItem;
+import defeatedcrow.hac.core.material.item.tool.SoilmeterItem;
 import defeatedcrow.hac.core.material.item.tool.StackableBucketItem;
 import defeatedcrow.hac.core.material.item.tool.TempmeterItem;
 import defeatedcrow.hac.core.recipe.ClearEnchantmrntRecipe;
@@ -308,6 +309,7 @@ public class CoreInit {
 	public static final RegistryObject<Item> ALTIMETER = regItem("altimeter", () -> new AltimeterItem("altimeter"));
 	public static final RegistryObject<Item> TEMPMETER = regItem("tempmeter", () -> new TempmeterItem("tempmeter"));
 	public static final RegistryObject<Item> FLOWMETER = regItem("flowmeter", () -> new FlowmeterItem("flowmeter"));
+	public static final RegistryObject<Item> SOILMETER = regItem("soilmeter", () -> new SoilmeterItem("soilmeter"));
 	public static final RegistryObject<Item> ENERGYMETER = regItem("energymeter", () -> new EnergymeterItem("energymeter"));
 
 	public static final RegistryObject<Item> PATTERN_HAT = regItem("pattern_paper_wear", () -> new MaterialItemDC(CLOTH, "pattern_paper_wear", null));

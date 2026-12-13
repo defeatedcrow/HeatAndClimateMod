@@ -56,6 +56,7 @@
     "#forge:storage_blocks/leaves",
     "#forge:storage_blocks/leaves",
     "#forge:storage_blocks/bark",
+    "#forge:storage_blocks/bark_compost",
     "#forge:storage_blocks/beeswax",
     "#forge:storage_blocks/treewax",
     "#forge:storage_blocks/logs",

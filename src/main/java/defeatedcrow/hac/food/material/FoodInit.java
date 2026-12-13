@@ -1501,9 +1501,9 @@ public class FoodInit {
 	public static final RegistryObject<Block> CONT_LEAVES = regCont("container_leaves", () -> new LeavesContBlock("container_leaves"), TagDC.ItemTag.CONT_LEAVES);
 	public static final RegistryObject<Block> CONT_FALLEN_LEAVES = regCont("container_fallen_leaves", () -> new LeavesContBlock("container_fallen_leaves"), TagDC.ItemTag.CONT_LEAVES);
 	public static final RegistryObject<Block> CONT_WASTE = regCont("container_plant_wastes", () -> new LeavesContBlock("container_plant_wastes"), TagDC.ItemTag.CONT_LEAVES);
-	public static final RegistryObject<Block> CONT_LEAF_MOLD = regCont("container_leaf_mold", () -> new LeafMoldBlock("container_leaf_mold", LEAF_MOLD), null);
+	public static final RegistryObject<Block> CONT_LEAF_MOLD = regCont("container_leaf_mold", () -> new LeafMoldBlock("container_leaf_mold", LEAF_MOLD, false), null);
 	public static final RegistryObject<Block> CONT_BARK = regCont("container_bark", () -> new LeavesContBlock("container_bark"), TagDC.ItemTag.CONT_BARK);
-	public static final RegistryObject<Block> CONT_BARK_MOLD = regCont("container_bark_mold", () -> new LeafMoldBlock("container_bark_mold", BARK_MOLD), null);
+	public static final RegistryObject<Block> CONT_BARK_MOLD = regCont("container_bark_mold", () -> new LeafMoldBlock("container_bark_mold", BARK_MOLD, true), TagDC.ItemTag.CONT_BARK_COMPOST);
 
 	public static final RegistryObject<Block> CONT_BEESWAX = regCont("container_beeswax", () -> new WaxContBlock("container_beeswax"), TagDC.ItemTag.CONT_BEESWAX);
 	public static final RegistryObject<Block> CONT_TREEWAX = regCont("container_treewax", () -> new WaxContBlock("container_treewax"), TagDC.ItemTag.CONT_TREEWAX);

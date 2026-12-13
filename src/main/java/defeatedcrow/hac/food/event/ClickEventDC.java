@@ -85,6 +85,27 @@ public class ClickEventDC {
 					event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
 				}
 			}
+			// mulch
+			int draining = 0;
+			if (!item.isEmpty() && item.is(TagDC.ItemTag.ENHANCE_DRAINING)) {
+				draining = 1;
+			} else if (!item.isEmpty() && item.is(TagDC.ItemTag.ENHANCE_MOIST)) {
+				draining = -1;
+			}
+			if (draining != 0) {
+				if (target != null && target.getBlock() instanceof FertileBlock soil) {
+					if (!level.isClientSide) {
+						if (player instanceof ServerPlayer)
+							CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger((ServerPlayer) player, event.getPos(), item);
+						BlockState next = soil.improveTargetSoil(draining, target);
+						level.setBlockAndUpdate(event.getPos(), next);
+						item.shrink(1);
+						level.levelEvent(1505, event.getPos().above(), 0);
+
+					}
+					event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
+				}
+			}
 			// green manure
 			else if (!item.isEmpty() && item.is(ItemTags.HOES)) {
 				int m = DCState.getInt(target, DCState.STAGE5);

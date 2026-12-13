@@ -41,8 +41,8 @@ public class FertilePlanterBlock extends FertileBlock {
 	private final boolean mutable;
 
 	public FertilePlanterBlock(boolean b) {
-		this.registerDefaultState(
-		    this.stateDefinition.any().setValue(MOISTURE, 7).setValue(FERTILE, 0).setValue(MULCH, 0).setValue(DCState.NORTH, false).setValue(DCState.SOUTH, false).setValue(DCState.EAST, false).setValue(DCState.WEST, false));
+		this.registerDefaultState(this.stateDefinition.any().setValue(DRAINAGE, 1).setValue(MOISTURE, 7).setValue(FERTILE, 0).setValue(MULCH, 0).setValue(DCState.NORTH, false).setValue(DCState.SOUTH, false).setValue(DCState.EAST, false)
+		    .setValue(DCState.WEST, false));
 		mutable = b;
 	}
 
@@ -69,7 +69,7 @@ public class FertilePlanterBlock extends FertileBlock {
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> def) {
-		def.add(MOISTURE, MULCH, FERTILE, DCState.NORTH, DCState.SOUTH, DCState.EAST, DCState.WEST);
+		def.add(DRAINAGE, MOISTURE, MULCH, FERTILE, DCState.NORTH, DCState.SOUTH, DCState.EAST, DCState.WEST);
 	}
 
 	@Override
@@ -104,12 +104,6 @@ public class FertilePlanterBlock extends FertileBlock {
 	public BlockState fertileTargetSoil(int fertile, BlockState state) {
 		int f = Mth.clamp(fertile, 0, 9);
 		return state.setValue(FERTILE, f).setValue(MOISTURE, 7);
-	}
-
-	@Override
-	public BlockState mulchTargetSoil(int mulch, BlockState state) {
-		int f = Mth.clamp(mulch, 0, 2);
-		return state.setValue(MULCH, f).setValue(MOISTURE, 7);
 	}
 
 	@Override

@@ -194,6 +194,9 @@ public class VanillaRecipeProvider extends RecipeProvider {
 		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, CoreInit.FLOWMETER.get(), 1).pattern("X").pattern("Y").pattern("Z").define('X', Tags.Items.GLASS).define('Y', TagDC.ItemTag.CRAFT_DRIVER).define('Z', Tags.Items.INGOTS_GOLD)
 		    .unlockedBy("has_screwdriver", has(TagDC.ItemTag.CRAFT_DRIVER)).save(cons, "dcs_climate:core/flowmeter_0");
 
+		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, CoreInit.SOILMETER.get(), 1).pattern("X").pattern("Y").pattern("Z").define('X', Tags.Items.GLASS).define('Y', TagDC.ItemTag.CRAFT_DRIVER).define('Z', TagDC.ItemTag.INGOT_SILVER)
+		    .unlockedBy("has_screwdriver", has(TagDC.ItemTag.CRAFT_DRIVER)).save(cons, "dcs_climate:core/soilmeter_0");
+
 		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, CoreInit.ENERGYMETER.get(), 1).pattern("X").pattern("Y").pattern("Z").define('X', Tags.Items.GLASS).define('Y', TagDC.ItemTag.CRAFT_DRIVER).define('Z', Tags.Items.DUSTS_REDSTONE)
 		    .unlockedBy("has_screwdriver", has(TagDC.ItemTag.CRAFT_DRIVER)).save(cons, "dcs_climate:core/energymeter_0");
 

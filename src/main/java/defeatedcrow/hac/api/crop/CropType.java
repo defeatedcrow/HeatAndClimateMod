@@ -46,7 +46,8 @@ public enum CropType {
 	SOLANUM, // ナス
 	SUMAC, // ウルシ
 	YAM, // ヤマイモ
-	TRADING; // 交易限定種
+	TRADING, // 交易限定種
+	NONE; // なし
 
 	public MutableComponent localize() {
 		return Component.translatable("dcs.enum.croptype." + this.toString());
@@ -63,7 +64,7 @@ public enum CropType {
 					return crop;
 				}
 			}
-		return TRADING;
+		return NONE;
 	}
 
 	@Override

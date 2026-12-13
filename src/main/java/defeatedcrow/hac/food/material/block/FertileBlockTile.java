@@ -4,6 +4,7 @@ import defeatedcrow.hac.api.crop.CropType;
 import defeatedcrow.hac.api.crop.IClimateCrop;
 import defeatedcrow.hac.api.util.DCState;
 import defeatedcrow.hac.api.util.TagKeyDC;
+import defeatedcrow.hac.core.DCLogger;
 import defeatedcrow.hac.core.climate.DCTimeHelper;
 import defeatedcrow.hac.food.material.FoodInit;
 import net.minecraft.core.BlockPos;
@@ -14,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class FertileBlockTile extends BlockEntity {
 
-	private CropType currentPlant = CropType.TRADING;
+	private CropType currentPlant = CropType.NONE;
 	private int continuousYear = 0;
 	private int lastYear = 0;
 
@@ -31,7 +32,7 @@ public class FertileBlockTile extends BlockEntity {
 	}
 
 	public boolean isInContinuousCropping(IClimateCrop crop) {
-		if (crop == null || getCurrentPlant() == CropType.TRADING)
+		if (crop == null || getCurrentPlant() == CropType.NONE)
 			return false;
 		if (getCurrentPlant() == crop.getFamily()) {
 			return true;
@@ -40,7 +41,7 @@ public class FertileBlockTile extends BlockEntity {
 	}
 
 	public boolean isContinuousFailure(IClimateCrop crop) {
-		if (crop == null || getCurrentPlant() == CropType.TRADING)
+		if (crop == null || getCurrentPlant() == CropType.NONE)
 			return false;
 		if (crop.getContinuousRegistance(crop.getTier()) >= 5)
 			return false;
@@ -51,17 +52,17 @@ public class FertileBlockTile extends BlockEntity {
 	}
 
 	public void updateContinuous(BlockState state) {
+		DCLogger.debugInfoLog("continuous test :" + state.toString());
 		if (state.getBlock() instanceof IClimateCrop crop) {
+			DCLogger.debugInfoLog("continuous test :" + crop.getFamily());
 			int year = DCTimeHelper.getYear(getLevel());
-			if (year > lastYear) {
+			if (getCurrentPlant() != crop.getFamily()) {
 				lastYear = year;
-				updateSoil();
-				if (getCurrentPlant() == crop.getFamily()) {
-					continuousYear++;
-				} else {
-					continuousYear = 0;
-					currentPlant = crop.getFamily();
-				}
+				continuousYear = 0;
+				currentPlant = crop.getFamily();
+			} else if (year > lastYear) {
+				lastYear = year;
+				continuousYear++;
 			}
 		} else {
 			resetContinuous();

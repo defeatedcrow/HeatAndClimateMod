@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-10T00:24:58.2211987	Recipes:Vanilla
+// 1.20.1	2026-12-13T01:40:21.4070862	Recipes:Vanilla
 5575ce2181fccf1c154aa320c3da39776bf19f2c data/dcs_climate/advancements/recipes/building_blocks/core/banner_another_0.json
 7dd1a1768823995535caf52bf0e190b8f894c66b data/dcs_climate/advancements/recipes/building_blocks/core/bed_another_0.json
 2ed3dffebe1539ed04f708f57791a98bec5f592f data/dcs_climate/advancements/recipes/building_blocks/core/bed_another_2.json
@@ -277,6 +277,7 @@ fe5730f12dbcc246ff95b68d8d60ec5fe96a96a3 data/dcs_climate/advancements/recipes/t
 5a1362d3b780cd8b2479392ef5d9089f109c7b4e data/dcs_climate/advancements/recipes/tools/core/shovelitem_brass.json
 fbbdd3a58fa033cb7277c1ca6142d185fa5923cb data/dcs_climate/advancements/recipes/tools/core/shovelitem_cobalt.json
 35120e667839f2964622c4bb65fd29f635002a44 data/dcs_climate/advancements/recipes/tools/core/shovelitem_steel.json
+d960a018a3849e98fbeedc13b4f6e67ee3bd733d data/dcs_climate/advancements/recipes/tools/core/soilmeter_0.json
 cb0b83f23d2c180a8fc9b35946ec0d78b9fef521 data/dcs_climate/advancements/recipes/tools/core/spoon_1.json
 4a7623ccd99aeda07f9e30f1a14924da38685633 data/dcs_climate/advancements/recipes/tools/core/spoon_2.json
 f06fc8b98957c6378d9e609a333290974b07e52f data/dcs_climate/advancements/recipes/tools/core/spyglass_another_0.json
@@ -464,6 +465,7 @@ a4ebeadf623e20a05ee32174d482cd5bc3f771ea data/dcs_climate/recipes/core/sieve_ore
 c791765c865dcb4df66497ec37dc877146324d06 data/dcs_climate/recipes/core/sieve_ore_topaz.json
 0819272ea6f44c062655ec2f84d7292e15b950ff data/dcs_climate/recipes/core/sieve_ore_white.json
 db7a3f6a723b203a999dc23172a0ddc216dedc10 data/dcs_climate/recipes/core/sieve_stone_quartz.json
+3f3b989f2c612dc4292e1b9169150043f6b83f6d data/dcs_climate/recipes/core/soilmeter_0.json
 59e5ed7628e5530f866ef176f7ce0d82480fe0ce data/dcs_climate/recipes/core/spoon_1.json
 7168df22dd424c98cfa318a1182affa9684d4408 data/dcs_climate/recipes/core/spoon_2.json
 da9002df317415ba841389643390d22b2bcf9454 data/dcs_climate/recipes/core/spyglass_another_0.json

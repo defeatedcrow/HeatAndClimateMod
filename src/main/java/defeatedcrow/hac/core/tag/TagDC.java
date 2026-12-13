@@ -708,6 +708,7 @@ public class TagDC {
 		public static final TagKey<Item> CRAFT_ALTIMETER = itemTag("crafting_tools/altimeter");
 		public static final TagKey<Item> CRAFT_TEMPMETER = itemTag("crafting_tools/tempmeter");
 		public static final TagKey<Item> CRAFT_FLOWMETER = itemTag("crafting_tools/flowmeter");
+		public static final TagKey<Item> CRAFT_SOILMETER = itemTag("crafting_tools/soilmeter");
 		public static final TagKey<Item> CRAFT_ENERGYMETER = itemTag("crafting_tools/energymeter");
 
 		public static final TagKey<Item> SCYTHES = itemTag("tools/scythes");
@@ -886,6 +887,8 @@ public class TagDC {
 		public static final TagKey<Item> PERLITE = itemTag("gardening_materials/perlite");
 		public static final TagKey<Item> EXCLAY = itemTag("gardening_materials/exclay");
 		public static final TagKey<Item> MULCH = itemTag("gardening_materials/mulch");
+		public static final TagKey<Item> ENHANCE_DRAINING = itemTag("gardening_materials/enhance_draining");
+		public static final TagKey<Item> ENHANCE_MOIST = itemTag("gardening_materials/enhance_water_retention");
 		public static final TagKey<Item> GARDENING_MATERIALS = itemTag("gardening_materials");
 
 		public static final TagKey<Item> FEED_HAY = itemTag("animal_feeds/hay");
@@ -1048,7 +1051,7 @@ public class TagDC {
 		public static final TagKey<Item> CONT_ASH = itemTag("storage_blocks/ash");
 		public static final TagKey<Item> CONT_LEAF_MOLD = itemTag("storage_blocks/leaf_mold");
 		public static final TagKey<Item> CONT_BARK = itemTag("storage_blocks/bark");
-		public static final TagKey<Item> CONT_BARK_MOLD = itemTag("storage_blocks/bark_mold");
+		public static final TagKey<Item> CONT_BARK_COMPOST = itemTag("storage_blocks/bark_compost");
 
 		public static final TagKey<Item> CONT_APPLE = itemTag("storage_blocks/crops/apple");
 		public static final TagKey<Item> CONT_CARROT = itemTag("storage_blocks/crops/carrot");

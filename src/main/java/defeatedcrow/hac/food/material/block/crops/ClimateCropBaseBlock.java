@@ -8,6 +8,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
 
 import defeatedcrow.hac.api.climate.ClimateSupplier;
+import defeatedcrow.hac.api.climate.DCHumidity;
 import defeatedcrow.hac.api.climate.EnumSeason;
 import defeatedcrow.hac.api.climate.IClimate;
 import defeatedcrow.hac.api.crop.CropGrowType;
@@ -142,12 +143,12 @@ public abstract class ClimateCropBaseBlock extends BushBlock implements IClimate
 					}
 					if (state.getBlock() instanceof IClimateCrop crop && soilTile instanceof FertileBlockTile fertile) {
 						// 連作チェック
+						fertile.updateContinuous(state);
 						if (fertile.isContinuousFailure(crop)) {
 							BlockState failure = getFailureState(state);
 							level.setBlock(pos, failure, 2);
 							return;
 						}
-
 					}
 				}
 			}
@@ -436,16 +437,24 @@ public abstract class ClimateCropBaseBlock extends BushBlock implements IClimate
 	public boolean isSuitableForGrowing(Level world, BlockPos pos, BlockState thisState) {
 		ClimateSupplier spr = new ClimateSupplier(world, pos);
 		IClimate climate = spr.get();
+		BlockState soil = world.getBlockState(pos.below());
+		if (soil.getBlock() == this) {
+			soil = world.getBlockState(pos.below(2));
+		}
 		boolean temp = this.getSuitableTemp(cropTier).contains(climate.getHeat());
 		boolean hum = this.getSuitableHum(cropTier).contains(climate.getHumidity());
 		boolean air = this.getSuitableAir(cropTier).contains(climate.getAirflow());
 		if (!temp) {
-			BlockState soil = world.getBlockState(pos.below());
-			if (soil.getBlock() == this) {
-				soil = world.getBlockState(pos.below(2));
-			}
 			boolean multi = DCState.getInt(soil, DCState.MULCH) > 0;
 			temp = this.getSuitableTemp(cropTier).contains(climate.getHeat().addTier(-1)) || this.getSuitableTemp(cropTier).contains(climate.getHeat().addTier(1));
+		}
+		if (!hum) {
+			int drainage = DCState.getInt(soil, DCState.DRAINAGE);
+			if (drainage == 0) {
+				hum = this.getSuitableHum(cropTier).contains(DCHumidity.WET) && DCState.getInt(soil, BlockStateProperties.MOISTURE) > 0;
+			} else if (drainage == 2) {
+				hum = this.getSuitableHum(cropTier).contains(DCHumidity.DRY);
+			}
 		}
 		return temp && hum && air;
 	}

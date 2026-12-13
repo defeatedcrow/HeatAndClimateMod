@@ -46,6 +46,7 @@ public class DCState {
 
 	public static final IntegerProperty FERTILE = IntegerProperty.create("fertile", 0, 9);
 	public static final IntegerProperty MULCH = IntegerProperty.create("mulch", 0, 2);
+	public static final IntegerProperty DRAINAGE = IntegerProperty.create("drainage", 0, 2);
 
 	public static BooleanProperty EMPTY = BooleanProperty.create("none");
 

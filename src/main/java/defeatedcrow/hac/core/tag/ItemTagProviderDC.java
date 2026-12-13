@@ -412,7 +412,13 @@ public class ItemTagProviderDC extends ItemTagsProvider {
 		tag(TagDC.ItemTag.RESIDUES).addTags(TagDC.ItemTag.DUST_PLANT, TagDC.ItemTag.PRESS_CAKE, TagDC.ItemTag.DEFATTED_SOY, TagDC.ItemTag.DUST_WOOD, TagDC.ItemTag.BRAN, TagDC.ItemTag.GERM, TagDC.ItemTag.BAGASSE, TagDC.ItemTag.FEED_HAY,
 		    TagDC.ItemTag.FEED_STRAW, TagDC.ItemTag.FALLEN_LEAVES, ItemTags.LEAVES);
 
-		tag(TagDC.ItemTag.MULCH).addTags(TagDC.ItemTag.BARK_COMPOST, TagDC.ItemTag.FEED_HAY, TagDC.ItemTag.FEED_STRAW, TagDC.ItemTag.BAGASSE, TagDC.ItemTag.FALLEN_LEAVES);
+		tag(TagDC.ItemTag.MULCH).addTags(TagDC.ItemTag.FEED_HAY, TagDC.ItemTag.FEED_STRAW, TagDC.ItemTag.BAGASSE, TagDC.ItemTag.FALLEN_LEAVES);
+
+		tag(TagDC.ItemTag.ENHANCE_MOIST).addTags(TagDC.ItemTag.BARK_COMPOST);
+		tag(TagDC.ItemTag.ENHANCE_MOIST).add(Items.MOSS_BLOCK, Items.MOSS_CARPET, Items.GLOW_LICHEN);
+
+		tag(TagDC.ItemTag.ENHANCE_DRAINING).addTags(TagDC.ItemTag.PERLITE, TagDC.ItemTag.EXCLAY);
+		tag(TagDC.ItemTag.ENHANCE_DRAINING).add(Items.CHARCOAL);
 
 		tag(TagDC.ItemTag.FEEDS).addTags(TagDC.ItemTag.FEED_COMPOUND, TagDC.ItemTag.FEED_HAY, TagDC.ItemTag.FEED_STRAW, TagDC.ItemTag.FEED_SILAGE);
 

@@ -50,10 +50,11 @@ public class FertileBlock extends FarmBlock implements EntityBlock, IFertileBloc
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 	public static final IntegerProperty FERTILE = DCState.FERTILE;
 	public static final IntegerProperty MULCH = DCState.MULCH;
+	public static final IntegerProperty DRAINAGE = DCState.DRAINAGE;
 
 	public FertileBlock() {
 		super(BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).randomTicks().strength(1.0F, 1.0F).noOcclusion());
-		this.registerDefaultState(this.stateDefinition.any().setValue(MOISTURE, 0).setValue(MULCH, 0).setValue(FERTILE, 0));
+		this.registerDefaultState(this.stateDefinition.any().setValue(MOISTURE, 0).setValue(MULCH, 0).setValue(FERTILE, 0).setValue(DRAINAGE, 1));
 	}
 
 	@Override
@@ -79,7 +80,8 @@ public class FertileBlock extends FarmBlock implements EntityBlock, IFertileBloc
 		}
 		BlockEntity soilTile = level.getBlockEntity(pos);
 		if (soilTile instanceof FertileBlockTile fertile) {
-			fertile.updateContinuous(state);
+			BlockState crop = level.getBlockState(pos.above());
+			fertile.updateContinuous(crop);
 		}
 	}
 
@@ -115,6 +117,14 @@ public class FertileBlock extends FarmBlock implements EntityBlock, IFertileBloc
 		return false;
 	}
 
+	public static int getDrainage(Level world, BlockPos pos, BlockState state) {
+		int ret = 0;
+		if (state.getBlock() instanceof IFertileBlock) {
+			return ((IFertileBlock) state.getBlock()).getDrainage(world, pos, state);
+		}
+		return 1;
+	}
+
 	public static BlockState fertileSoil(int i, BlockState state) {
 		if (state.getBlock() instanceof IFertileBlock) {
 			return ((IFertileBlock) state.getBlock()).fertileTargetSoil(i, state);
@@ -126,7 +136,7 @@ public class FertileBlock extends FarmBlock implements EntityBlock, IFertileBloc
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> def) {
-		def.add(MOISTURE, MULCH, FERTILE);
+		def.add(DRAINAGE, MOISTURE, MULCH, FERTILE);
 	}
 
 	@Override
@@ -140,6 +150,11 @@ public class FertileBlock extends FarmBlock implements EntityBlock, IFertileBloc
 	}
 
 	@Override
+	public int getDrainage(BlockGetter level, BlockPos pos, BlockState state) {
+		return DCState.getInt(state, DRAINAGE);
+	}
+
+	@Override
 	public BlockState fertileTargetSoil(int fertile, BlockState state) {
 		int f = Mth.clamp(fertile, 0, 9);
 		return state.setValue(FERTILE, f);
@@ -149,6 +164,14 @@ public class FertileBlock extends FarmBlock implements EntityBlock, IFertileBloc
 	public BlockState mulchTargetSoil(int mulch, BlockState state) {
 		int f = Mth.clamp(mulch, 0, 2);
 		return state.setValue(MULCH, f);
+	}
+
+	@Override
+	public BlockState improveTargetSoil(int drainage, BlockState state) {
+		int c = DCState.getInt(state, DRAINAGE);
+		c += drainage;
+		int f = Mth.clamp(c, 0, 2);
+		return state.setValue(DRAINAGE, f);
 	}
 
 	@Override

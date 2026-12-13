@@ -108,8 +108,7 @@ public class BlockClimateRegister implements IHeatBlockRegister {
 		if (b != null) {
 			return Optional.ofNullable(heats.get(b));
 		}
-		return BlockClimateData.getData(block.getBlock())
-		    .map(BlockClimateData::getHeat);
+		return BlockClimateData.getData(block.getBlock()).map(BlockClimateData::getHeat);
 
 	}
 
@@ -121,8 +120,7 @@ public class BlockClimateRegister implements IHeatBlockRegister {
 		if (b != null) {
 			return Optional.ofNullable(hums.get(b));
 		}
-		return BlockClimateData.getData(block.getBlock())
-		    .map(BlockClimateData::getHumidity);
+		return BlockClimateData.getData(block.getBlock()).map(BlockClimateData::getHumidity);
 	}
 
 	@Override
@@ -133,29 +131,25 @@ public class BlockClimateRegister implements IHeatBlockRegister {
 		if (b != null) {
 			return Optional.ofNullable(airs.get(b));
 		}
-		return BlockClimateData.getData(block.getBlock())
-		    .map(BlockClimateData::getAirflow);
+		return BlockClimateData.getData(block.getBlock()).map(BlockClimateData::getAirflow);
 	}
 
 	@Override
 	public boolean isRegisteredHeat(BlockState block) {
 		Set<BlockSet> s = heats.keySet();
-		return this.include(s, block) != null || BlockClimateData.getData(block.getBlock())
-		    .isPresent();
+		return this.include(s, block) != null || BlockClimateData.getData(block.getBlock()).isPresent();
 	}
 
 	@Override
 	public boolean isRegisteredHum(BlockState block) {
 		Set<BlockSet> s = hums.keySet();
-		return this.include(s, block) != null || BlockClimateData.getData(block.getBlock())
-		    .isPresent();
+		return this.include(s, block) != null || BlockClimateData.getData(block.getBlock()).isPresent();
 	}
 
 	@Override
 	public boolean isRegisteredAir(BlockState block) {
 		Set<BlockSet> s = airs.keySet();
-		return this.include(s, block) != null || BlockClimateData.getData(block.getBlock())
-		    .isPresent();
+		return this.include(s, block) != null || BlockClimateData.getData(block.getBlock()).isPresent();
 	}
 
 	@Override
@@ -215,8 +209,7 @@ public class BlockClimateRegister implements IHeatBlockRegister {
 
 			File dir = new File(ClimateCore.configDir, "/block_climate/");
 			if (dir.getParentFile() != null) {
-				dir.getParentFile()
-				    .mkdirs();
+				dir.getParentFile().mkdirs();
 			}
 
 			try {
@@ -256,8 +249,7 @@ public class BlockClimateRegister implements IHeatBlockRegister {
 
 			File dir = new File(ClimateCore.configDir, "/block_climate/sample.json");
 			if (dir.getParentFile() != null) {
-				dir.getParentFile()
-				    .mkdirs();
+				dir.getParentFile().mkdirs();
 			}
 
 			try {
@@ -272,9 +264,7 @@ public class BlockClimateRegister implements IHeatBlockRegister {
 					OutputStreamWriter osw = new OutputStreamWriter(fos);
 					JsonWriter jsw = new JsonWriter(osw);
 					jsw.setIndent(" ");
-					Gson gson = new GsonBuilder().serializeNulls()
-					    .disableHtmlEscaping()
-					    .create();
+					Gson gson = new GsonBuilder().serializeNulls().disableHtmlEscaping().create();
 					gson.toJson(ret, ParamBlock.class, jsw);
 
 					osw.close();
@@ -295,26 +285,22 @@ public class BlockClimateRegister implements IHeatBlockRegister {
 	@Override
 	public List<BlockSet> getRegisteredBlocks() {
 		List<BlockSet> ret = Lists.newArrayList();
-		heats.keySet()
-		    .forEach(b -> {
-			    if (!ret.contains(b))
-				    ret.add(b);
-		    });
-		hums.keySet()
-		    .forEach(b -> {
-			    if (!ret.contains(b))
-				    ret.add(b);
-		    });
-		airs.keySet()
-		    .forEach(b -> {
-			    if (!ret.contains(b))
-				    ret.add(b);
-		    });
-		Stream.of(BlockClimateData.values())
-		    .forEach(data -> {
-			    if (!ret.contains(data.getBlockSet()))
-				    ret.add(data.getBlockSet());
-		    });
+		heats.keySet().forEach(b -> {
+			if (!ret.contains(b))
+				ret.add(b);
+		});
+		hums.keySet().forEach(b -> {
+			if (!ret.contains(b))
+				ret.add(b);
+		});
+		airs.keySet().forEach(b -> {
+			if (!ret.contains(b))
+				ret.add(b);
+		});
+		Stream.of(BlockClimateData.values()).forEach(data -> {
+			if (!ret.contains(data.getBlockSet()))
+				ret.add(data.getBlockSet());
+		});
 		return ret;
 	}
 

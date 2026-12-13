@@ -12,9 +12,17 @@ public interface IFertileBlock {
 		return 0;
 	}
 
+	default int getDrainage(BlockGetter level, BlockPos pos, BlockState state) {
+		return 1;
+	}
+
 	public BlockState fertileTargetSoil(int fertile, BlockState state);
 
 	default BlockState mulchTargetSoil(int multi, BlockState state) {
+		return state;
+	}
+
+	default BlockState improveTargetSoil(int drainage, BlockState state) {
 		return state;
 	}
 

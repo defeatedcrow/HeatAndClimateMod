@@ -109,6 +109,26 @@ public class AdvTooltipEvent {
 				list.add(ret);
 			}
 
+			if (target.is(TagDC.ItemTag.ENHANCE_DRAINING)) {
+				MutableComponent ret = Component.translatable("dcs.tip.soil_draining").withStyle(ChatFormatting.DARK_GREEN);
+				list.add(ret);
+			}
+
+			if (target.is(TagDC.ItemTag.ENHANCE_MOIST)) {
+				MutableComponent ret = Component.translatable("dcs.tip.soil_water_retention").withStyle(ChatFormatting.DARK_GREEN);
+				list.add(ret);
+			}
+
+			if (target.is(TagDC.ItemTag.MULCH)) {
+				MutableComponent ret = Component.translatable("dcs.tip.soil_mulch").withStyle(ChatFormatting.DARK_GREEN);
+				list.add(ret);
+			}
+
+			if (target.is(TagDC.ItemTag.FERTILIZER)) {
+				MutableComponent ret = Component.translatable("dcs.tip.soil_fertilizer").withStyle(ChatFormatting.DARK_GREEN);
+				list.add(ret);
+			}
+
 			if (target.getItem() instanceof BlockItem blockitem) {
 				Block block = blockitem.getBlock();
 				ClimateAPI.registerBlock.getHeatTier(block.defaultBlockState()).ifPresent(heat -> {
@@ -130,9 +150,7 @@ public class AdvTooltipEvent {
 			if (!target.getTags().toList().isEmpty()) {
 				list2.add(Component.literal("=== Tags ==="));
 			}
-			target.getTags().forEach(tag -> {
-			    list2.add(Component.literal(tag.location().toString()));
-			});
+			target.getTags().forEach(tag -> { list2.add(Component.literal(tag.location().toString())); });
 
 		}
 
