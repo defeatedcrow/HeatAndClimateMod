@@ -7,7 +7,7 @@
   },
   "ingredients": [
     {
-      "tag": "forge:ingredients/defatted_soy"
+      "tag": "forge:gardening_materials/defatted_soy"
     },
     {
       "tag": "forge:dusts/salt"

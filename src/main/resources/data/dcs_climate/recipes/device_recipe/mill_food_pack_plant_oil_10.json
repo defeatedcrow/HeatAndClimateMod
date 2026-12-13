@@ -12,7 +12,7 @@
   "secondary_rate": 50,
   "ingredients": [
     {
-      "tag": "forge:ingredients/germ"
+      "tag": "forge:gardening_materials/germ"
     }
   ],
   "heat": [

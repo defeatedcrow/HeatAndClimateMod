@@ -16,7 +16,7 @@
   },
   "ingredients": [
     {
-      "tag": "forge:ingredients/bran"
+      "tag": "forge:gardening_materials/bran"
     }
   ],
   "heat": [

@@ -16,7 +16,7 @@
   },
   "ingredients": [
     {
-      "tag": "forge:ingredients/germ"
+      "tag": "forge:gardening_materials/germ"
     }
   ],
   "heat": [
