@@ -83,6 +83,7 @@ public class CommonProxyDC {
 		MinecraftForge.EVENT_BUS.addListener(CharmTriggerEvent::onXpPickup);
 		MinecraftForge.EVENT_BUS.addListener(CharmTriggerEvent::onBlockLeftClick);
 		MinecraftForge.EVENT_BUS.addListener(CharmTriggerEvent::onEmptyLeftClick);
+		MinecraftForge.EVENT_BUS.addListener(CharmTriggerEvent::onEntityConvert);
 		MinecraftForge.EVENT_BUS.addListener(MagicPictureEvent::onCheckSeason);
 		MinecraftForge.EVENT_BUS.addListener(MagicPictureEvent::onPlaySound);
 		MinecraftForge.EVENT_BUS.addListener(MagicPictureEvent::onPlayEntitySound);

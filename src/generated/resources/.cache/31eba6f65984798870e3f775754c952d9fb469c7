@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-06T23:36:51.9460119	Recipes:Magic
+// 1.20.1	2026-12-17T21:26:35.3128393	Recipes:Magic
 9707d66ce4f954e5576be67de2154dfcb4f09d92 data/dcs_climate/advancements/recipes/combat/magic/craft_arrow_black.json
 c5572d26f648000376eefef32966280b751253e8 data/dcs_climate/advancements/recipes/combat/magic/craft_arrow_blue.json
 1943b82d3a28ec96b4368841c072d96793a6c694 data/dcs_climate/advancements/recipes/combat/magic/craft_arrow_green.json
@@ -68,6 +68,7 @@ b6b4805892ac17a2409c735feb67b066ffdac927 data/dcs_climate/advancements/recipes/m
 ab0e3ebd3f0dfc7061fa38f06625fba1e10984be data/dcs_climate/advancements/recipes/misc/magic/craft_extract_white.json
 de9a35f5428de5682a4e7645df839ea8584d1103 data/dcs_climate/advancements/recipes/misc/magic/craft_extract_white2.json
 2eb8eb62ad7f456dd94260f3cbba1e1b95ef9206 data/dcs_climate/advancements/recipes/misc/magic/craft_extract_white3.json
+2d7cc3f99c2cdbc086d52aaa764ce7846c284897 data/dcs_climate/advancements/recipes/misc/magic/craft_fruit_pomander.json
 9b38985aaaec4755cd0c9c0a6f56f0ed59987002 data/dcs_climate/advancements/recipes/misc/magic/craft_green_black_painting.json
 a6cf1131376aaacc9b2549abedc87cfb423f6b1a data/dcs_climate/advancements/recipes/misc/magic/craft_green_white_painting.json
 ff860517f162ee593e20c0edd3998ac6f9c74f52 data/dcs_climate/advancements/recipes/misc/magic/craft_pendant_gold_black.json
@@ -222,6 +223,7 @@ e0c37da5f4d7663f31449b691c32d13280bc70da data/dcs_climate/recipes/magic/craft_ex
 941ff9c9c724e580420cb7182cb0caf3af90460e data/dcs_climate/recipes/magic/craft_extract_white.json
 624a9153f641867c65c80d23951b16c2befe5455 data/dcs_climate/recipes/magic/craft_extract_white2.json
 96734b55afdeeac63005fc50b66fe75ffdb2f00c data/dcs_climate/recipes/magic/craft_extract_white3.json
+ca8f1cf4360d9a8d2d32e4389691f5617e865538 data/dcs_climate/recipes/magic/craft_fruit_pomander.json
 76bdf80ad8eecd92153ee18270304e5bc143cc73 data/dcs_climate/recipes/magic/craft_green_black_painting.json
 bf514b8dfc347a1ec92be09855579185757a4a30 data/dcs_climate/recipes/magic/craft_green_white_painting.json
 6280bdaf0ec28ba4e41eaac16d71f61af78d447d data/dcs_climate/recipes/magic/craft_pendant_gold_black.json

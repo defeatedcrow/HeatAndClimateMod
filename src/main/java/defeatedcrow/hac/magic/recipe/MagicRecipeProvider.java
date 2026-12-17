@@ -1286,6 +1286,16 @@ public class MagicRecipeProvider extends RecipeProvider {
 				.requires(ItemTags.WOOL)
 				.unlockedBy("has_cloth", has(TagDC.ItemTag.CLOTHS))
 				.save(cons, "dcs_climate:magic/puppy_ball_with_wool");
+		
+		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MagicInit.POMANDER.get(), 1)
+				.pattern("YXY")
+				.pattern("YZY")
+				.pattern("YYY")
+				.define('X', TagDC.ItemTag.DROP_WHITE)
+				.define('Y', TagDC.ItemTag.CROP_CLOVE)
+				.define('Z', TagDC.ItemTag.CROP_CITRUS)
+				.unlockedBy("has_drop_white", has(TagDC.ItemTag.DROP_WHITE))
+				.save(cons, "dcs_climate:magic/craft_fruit_pomander");
 
 	}
 

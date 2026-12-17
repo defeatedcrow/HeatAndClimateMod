@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": {
+      "tag": "dcs_climate:color_drops/white"
+    },
+    "Y": {
+      "tag": "forge:crops/clove"
+    },
+    "Z": {
+      "tag": "forge:crops/citrus"
+    }
+  },
+  "pattern": [
+    "YXY",
+    "YZY",
+    "YYY"
+  ],
+  "result": {
+    "item": "dcs_climate:magic/fruit_pomander"
+  },
+  "show_notification": true
+}

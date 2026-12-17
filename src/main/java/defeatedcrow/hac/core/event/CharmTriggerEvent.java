@@ -44,6 +44,7 @@ import net.minecraft.world.entity.animal.WaterAnimal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Phantom;
 import net.minecraft.world.entity.npc.Npc;
+import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -59,6 +60,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingConversionEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.PotionColorCalculationEvent;
@@ -95,6 +97,14 @@ public class CharmTriggerEvent {
 				int f = living.getEffect(CoreInit.TRACER.get()).getAmplifier() + 1;
 				MobEffectInstance glow = new MobEffectInstance(MobEffects.GLOWING, 600 * f, 0);
 				attacker.addEffect(glow);
+			}
+
+			// villager
+			if (living instanceof Villager villager && attacker.getMobType() == MobType.UNDEAD) {
+				ItemStack offHand = villager.getItemBySlot(EquipmentSlot.OFFHAND);
+				if (!DCUtil.isEmpty(offHand) && offHand.is(MagicInit.POMANDER.get())) {
+					b2 = true;
+				}
 			}
 		}
 
@@ -459,6 +469,17 @@ public class CharmTriggerEvent {
 			ItemStack held = event.getItemStack();
 			if (!DCUtil.isEmpty(held) && held.getItem() instanceof RodBlack rod) {
 				MsgLeftClickToS.sendToServer(player, event.getHand(), 0);
+			}
+		}
+	}
+
+	@SubscribeEvent
+	public static void onEntityConvert(LivingConversionEvent.Pre event) {
+		LivingEntity target = event.getEntity();
+		if (target instanceof Villager villager) {
+			ItemStack offHand = villager.getItemBySlot(EquipmentSlot.OFFHAND);
+			if (!DCUtil.isEmpty(offHand) && offHand.is(MagicInit.POMANDER.get())) {
+				event.setCanceled(true);
 			}
 		}
 	}

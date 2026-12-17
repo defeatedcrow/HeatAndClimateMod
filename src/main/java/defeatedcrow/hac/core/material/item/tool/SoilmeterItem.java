@@ -5,7 +5,9 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 import defeatedcrow.hac.api.crop.CropType;
+import defeatedcrow.hac.api.crop.IClimateCrop;
 import defeatedcrow.hac.api.crop.IFertileBlock;
+import defeatedcrow.hac.api.util.DCState;
 import defeatedcrow.hac.core.material.CoreInit;
 import defeatedcrow.hac.core.tag.TagDC;
 import defeatedcrow.hac.food.material.block.FertileBlockTile;
@@ -23,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -61,6 +64,15 @@ public class SoilmeterItem extends CraftingItemDC {
 			int d = -1;
 			CropType crop = CropType.NONE;
 			int y = -1;
+			if (state.getBlock() instanceof IClimateCrop || state.getBlock() instanceof CropBlock) {
+				if (DCState.getBool(state, DCState.DOUBLE)) {
+					tile = level.getBlockEntity(res.getBlockPos().below(2));
+					state = level.getBlockState(res.getBlockPos().below(2));
+				} else {
+					tile = level.getBlockEntity(res.getBlockPos().below());
+					state = level.getBlockState(res.getBlockPos().below());
+				}
+			}
 			if (state.getBlock() instanceof IFertileBlock soil) {
 				f = soil.getFertile(level, res.getBlockPos(), state) * 10;
 				m = soil.getMulch(level, res.getBlockPos(), state) * 50;

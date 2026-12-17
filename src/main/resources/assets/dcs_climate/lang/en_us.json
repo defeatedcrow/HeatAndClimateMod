@@ -233,6 +233,7 @@
   "item.dcs_climate.magic.exp_solid_orb":"Solid EXP Orb",
   
   "item.dcs_climate.magic.puppy_ball":"Puppy Ball",
+  "item.dcs_climate.magic.fruit_pomander":"Fruit Pomander",
 
   "item.dcs_climate.magic.seedbag_white":"White Seed Bag",
   "item.dcs_climate.magic.seedbag_blue":"Blue Seed Bag",
@@ -2620,6 +2621,8 @@
   "dcs.tip.active_element":"It can enchant items with the anvil.",
   
   "dcs.tip.magic.puppy_ball":"Summons a decoy plushie.",
+  "dcs.tip.magic.villager.desc":"Hold it and click on a villager: it will be placed in the villager's off-hand.",
+  "dcs.tip.magic.villager.pomander":"Prevent villagers from being defeated by zombies.",
 
   "dcs.tip.magic_arrow.name.white":"Light",
   "dcs.tip.magic_arrow.name.blue":"Freezing",

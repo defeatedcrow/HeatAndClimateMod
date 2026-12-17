@@ -90,6 +90,7 @@ import defeatedcrow.hac.magic.material.item.jems.SilverBadge;
 import defeatedcrow.hac.magic.material.item.jems.SilverBracelet;
 import defeatedcrow.hac.magic.material.item.jems.SilverPendant;
 import defeatedcrow.hac.magic.material.item.jems.SilverRing;
+import defeatedcrow.hac.magic.material.item.villager.FruitPomanderItem;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
@@ -208,6 +209,8 @@ public class MagicInit {
 	public static final RegistryObject<Item> EXP_GEM = regItem("exp_solid_orb", EXPSolidOrbItem::new);
 
 	public static final RegistryObject<Item> PUPPY_BALL = regItem("puppy_ball", () -> new PuppyBallItem(MagicColor.BLUE_BLACK, "puppy_ball", null));
+
+	public static final RegistryObject<Item> POMANDER = regItem("fruit_pomander", () -> new FruitPomanderItem(MagicColor.WHITE, "fruit_pomander", null));
 
 	public static final RegistryObject<Item> ARROW_WHITE = regItem("arrow_white", WhiteArrowItem::new);
 	public static final RegistryObject<Item> ARROW_BLUE = regItem("arrow_blue", BlueArrowItem::new);

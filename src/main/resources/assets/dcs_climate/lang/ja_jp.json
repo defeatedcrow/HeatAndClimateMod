@@ -232,6 +232,7 @@
   "item.dcs_climate.magic.exp_solid_orb":"固形化EXPオーブ",
   
   "item.dcs_climate.magic.puppy_ball":"犬玉",
+  "item.dcs_climate.magic.fruit_pomander":"フルーツポマンダー",
 
   "item.dcs_climate.magic.seedbag_white":"白の種袋",
   "item.dcs_climate.magic.seedbag_blue":"青の種袋",
@@ -2616,6 +2617,9 @@
   "## magic_item_text":"",
   
   "dcs.tip.magic.puppy_ball":"おとり人形を召喚します。",
+  
+  "dcs.tip.magic.villager.desc":"手に持って村人をクリックすると、村人のオフハンドに持たせることが出来ます。",
+  "dcs.tip.magic.villager.pomander":"村人がゾンビに倒されなくなります。",
 
   "dcs.tip.inert_element":"条件に合う環境でプレイヤーが経験値を得ると、結晶が成長します。",
   "dcs.tip.inert_element.white":"『明るい日の下』",

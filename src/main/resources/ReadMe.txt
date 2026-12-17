@@ -483,6 +483,13 @@
  　絵画がEntityとしてロードされている間、魔法の効果を発揮します。
   It has magical effects while it is loaded as an entity.
 
+ ● 村人用アイテム / Magic Items for Villagers
+ 
+ 　村人に使用すると、村人のオフハンドに持たせることができるアイテムです。
+  Using this on a villager will place it into the villager's off-hand.
+  
+  適切な条件の村人に持たせることで効果を発揮します。
+  When a villager holding this meets the conditions, it takes effect.
 
 ****************************************************************************************************
 
@@ -913,6 +920,11 @@
 ****************************************************************************************************
 
 #### 更新履歴 / Change log ####
+
+○v5.0.9
+ add: フルーツポマンダー
+ fix: クリサンセマムはクリサンセマムではなくなった
+ fix: 農業資材のレシピの一部が欠落した
 
 ○v5.0.8 (2026.12.13)
  change: 作物の湿度耐性、通気耐性の見直し
